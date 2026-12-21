@@ -1,0 +1,62 @@
+{
+	"id": "dumul_town",
+	"name": "두물 마을",
+	"tile": 32,
+	"legend": {
+		".": "풀", ",": "꽃", ":": "흙길", "T": "나무", "~": "물", "=": "다리",
+		"R": "지붕", "H": "집 벽", "L": "연구소 벽", "S": "잡화점 벽", "G": "사당 벽",
+		"D": "문", "W": "두물 샘", "P": "표지판", "N": "북문"
+	},
+	"rows": [
+		"TTTTTTTTTTTNNTTTTTTTTTTT",
+		"TTT~.......::.......~TTT",
+		"TTT~.RRRR..::..TT...~TTT",
+		"TTT~.GGGG..::..TT.,.~TTT",
+		"TTT~.GDGG..::.....,.~TTT",
+		"TTT~..:::::::.......~TTT",
+		"TTT~.,.....::..,....~TTT",
+		"TTT~.....P.::.......~TTT",
+		"TTT~~......::......~~TTT",
+		"TTTT~~~....::....~~~TTTT",
+		"TTTTTT~~~~~==~~~~~~~~~~~",
+		"TTTT.......::.......TTTT",
+		"T....,.....::....,....TT",
+		"T.RRRR.....::....RRRR..T",
+		"T.LLLL.....::....SSSS..T",
+		"T.LDLL.....::....SSDS..T",
+		"T..:.......::......:...T",
+		"T..::::::::::::::::::..T",
+		"T..........::..........T",
+		"T.,...W....::...,......T",
+		"T.....P....::..........T",
+		"T..RRRR....::...RRRR...T",
+		"T..HHHH....::...HHHH...T",
+		"T..HDHH....::...HHDH...T",
+		"T...:......::.....:....T",
+		"T...::::::::::::::::...T",
+		"T,.........::.........,T",
+		"T....TT.........TT.....T",
+		"T..........,...........T",
+		"TTTTTTTTTTTTTTTTTTTTTTTT"
+	],
+	"spawn": [4, 24, "down"],
+	"npcs": [
+		{"id": "mom", "name": "엄마", "pos": [6, 24], "face": "left", "color": "#e58fa8", "talk": "mom"},
+		{"id": "moa", "name": "모아 박사", "pos": [5, 16], "face": "down", "color": "#f2f2f2", "talk": "moa"},
+		{"id": "daon", "name": "다온", "pos": [14, 19], "face": "left", "color": "#f6c344", "talk": "daon"},
+		{"id": "bomi", "name": "보미", "pos": [20, 16], "face": "down", "color": "#7fc97f", "talk": "bomi"},
+		{"id": "yeoul", "name": "여울", "pos": [13, 8], "face": "down", "color": "#4aa3df", "talk": "yeoul"}
+	],
+	"things": [
+		{"pos": [9, 7], "talk": "sign_shrine"},
+		{"pos": [6, 20], "talk": "sign_town"},
+		{"pos": [6, 19], "talk": "spring"},
+		{"pos": [6, 4], "talk": "door_shrine"},
+		{"pos": [3, 15], "talk": "door_lab"},
+		{"pos": [19, 15], "talk": "door_shop"},
+		{"pos": [4, 23], "talk": "door_home"},
+		{"pos": [18, 23], "talk": "door_neighbor"},
+		{"pos": [11, 0], "talk": "gate_north"},
+		{"pos": [12, 0], "talk": "gate_north"}
+	]
+}

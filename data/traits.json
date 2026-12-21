@@ -1,0 +1,163 @@
+{
+	"from": "Demon-2048",
+	"made": "tools/import_demon2048.js",
+	"traits": {
+		"tough": {
+			"name": "단단함",
+			"desc": "받는 피해 -15%"
+		},
+		"giant": {
+			"name": "거대함",
+			"desc": "체력 +25%, 공격 -10%"
+		},
+		"mighty": {
+			"name": "괴력",
+			"desc": "공격 +15%, 체력 -10%"
+		},
+		"agile": {
+			"name": "재빠름",
+			"desc": "받는 공격을 15% 확률로 피해요"
+		},
+		"first": {
+			"name": "선공",
+			"desc": "나올 때마다 첫 공격 1.5배"
+		},
+		"crit": {
+			"name": "급소",
+			"desc": "공격이 20% 확률로 1.6배"
+		},
+		"passion": {
+			"name": "열정",
+			"desc": "10초마다 공격 +4% (최대 +20%)"
+		},
+		"comeback": {
+			"name": "역전",
+			"desc": "체력 30% 아래면 공격 +35%"
+		},
+		"guts": {
+			"name": "근성",
+			"desc": "쓰러질 피해를 한 번 체력 1로 버텨요"
+		},
+		"regen": {
+			"name": "재생",
+			"desc": "5초마다 체력 3% 회복"
+		},
+		"drain": {
+			"name": "흡수",
+			"desc": "준 피해의 15% 회복"
+		},
+		"spiky": {
+			"name": "가시",
+			"desc": "받은 피해의 15% 되돌려 줘요"
+		},
+		"poison": {
+			"name": "독",
+			"desc": "공격이 25% 확률로 4초 독"
+		},
+		"slow": {
+			"name": "둔화",
+			"desc": "공격이 25% 확률로 상대 다음 공격 1초 늦춤"
+		},
+		"awe": {
+			"name": "위압",
+			"desc": "나와 있는 동안 상대 공격 -10%"
+		},
+		"trick": {
+			"name": "장난꾸러기",
+			"desc": "기술을 쓰면 상대 다음 공격 1.5초 늦춤"
+		},
+		"focus": {
+			"name": "집중",
+			"desc": "기술 게이지가 25% 빨리 차요"
+		},
+		"thief": {
+			"name": "도둑",
+			"desc": "공격할 때 상대 기술 게이지 8 훔치기"
+		},
+		"ambush": {
+			"name": "기습",
+			"desc": "교체로 들어올 때 상대에게 한 방"
+		},
+		"swarm": {
+			"name": "무리",
+			"desc": "콤보 보너스 2배"
+		},
+		"cheer": {
+			"name": "응원",
+			"desc": "대기 중이면 싸우는 동료 공격 +6%"
+		},
+		"guard": {
+			"name": "수호",
+			"desc": "대기 중이면 싸우는 동료 받는 피해 -6%"
+		},
+		"puzzle": {
+			"name": "퍼즐 도사",
+			"desc": "내 퍼즐 남은 수 +1"
+		},
+		"gamble": {
+			"name": "도박",
+			"desc": "공격 피해가 0.5배~2배 무작위"
+		},
+		"rebirth": {
+			"name": "부활",
+			"desc": "한 판에 한 번, 쓰러지면 체력 35%로 일어나요"
+		}
+	},
+	"values": {
+		"tough": 0.85,
+		"giant": [
+			1.25,
+			0.9
+		],
+		"mighty": [
+			0.9,
+			1.15
+		],
+		"agile": 0.15,
+		"first": 1.5,
+		"crit": [
+			0.2,
+			1.6
+		],
+		"passion": [
+			10000,
+			0.04,
+			5
+		],
+		"comeback": [
+			0.3,
+			1.35
+		],
+		"regen": [
+			5000,
+			0.03
+		],
+		"drain": 0.15,
+		"spiky": 0.15,
+		"poison": [
+			0.25,
+			4000,
+			0.2
+		],
+		"slow": [
+			0.25,
+			1000
+		],
+		"awe": 0.9,
+		"trick": 1500,
+		"focus": 1.25,
+		"thief": 8,
+		"cheer": 0.06,
+		"guard": 0.06,
+		"rebirth": 0.35
+	},
+	"default_by_type": {
+		"water": "regen",
+		"fire": "passion",
+		"grass": "tough",
+		"elec": "first",
+		"light": "guard",
+		"dark": "drain",
+		"cosmic": "focus"
+	}
+}

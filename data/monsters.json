@@ -1,0 +1,2390 @@
+{
+	"from": "Demon-2048",
+	"made": "tools/import_demon2048.js",
+	"grades": [
+		{
+			"id": "n",
+			"name": "일반",
+			"w": 55,
+			"evo": [
+				100000,
+				600000
+			],
+			"dup": 20000,
+			"pw": 100
+		},
+		{
+			"id": "a",
+			"name": "고급",
+			"w": 27,
+			"evo": [
+				120000,
+				720000
+			],
+			"dup": 30000,
+			"pw": 110
+		},
+		{
+			"id": "r",
+			"name": "희귀",
+			"w": 12,
+			"evo": [
+				150000,
+				900000
+			],
+			"dup": 40000,
+			"pw": 120
+		},
+		{
+			"id": "h",
+			"name": "영웅",
+			"w": 5,
+			"evo": [
+				200000,
+				1200000
+			],
+			"dup": 80000,
+			"pw": 135
+		},
+		{
+			"id": "l",
+			"name": "전설",
+			"w": 1,
+			"evo": [
+				300000,
+				1800000
+			],
+			"dup": 160000,
+			"pw": 150
+		}
+	],
+	"monsters": [
+		{
+			"id": "slime64",
+			"art": "slime64",
+			"grade": "n",
+			"type": "water",
+			"trait": "regen",
+			"names": [
+				"민트 64 슬라임",
+				"망토 64 슬라임",
+				"왕관 64 슬라임"
+			],
+			"sig": null
+		},
+		{
+			"id": "puff",
+			"art": "puff",
+			"grade": "n",
+			"type": "cosmic",
+			"trait": "drain",
+			"names": [
+				"핑크 퍼프",
+				"별빛 퍼프",
+				"별의 왕 퍼프"
+			],
+			"sig": null
+		},
+		{
+			"id": "cupcat",
+			"art": "cupcat",
+			"grade": "n",
+			"type": "fire",
+			"trait": "cheer",
+			"names": [
+				"찻잔 고양이",
+				"바리스타 냥",
+				"라떼 기사 냥"
+			],
+			"sig": null
+		},
+		{
+			"id": "skull",
+			"art": "skull",
+			"grade": "n",
+			"type": "dark",
+			"trait": "guts",
+			"names": [
+				"꼬마 해골",
+				"해골 병사",
+				"푸른불 해골 기사"
+			],
+			"sig": null
+		},
+		{
+			"id": "droplet",
+			"art": "droplet",
+			"grade": "n",
+			"type": "water",
+			"trait": "agile",
+			"names": [
+				"물방울 올챙이",
+				"물장구 개구리",
+				"폭풍 해룡"
+			],
+			"sig": null
+		},
+		{
+			"id": "acorn",
+			"art": "acorn",
+			"grade": "n",
+			"type": "grass",
+			"trait": "tough",
+			"names": [
+				"도토리 꼬마",
+				"새싹 도토리",
+				"숲의 거인"
+			],
+			"sig": null
+		},
+		{
+			"id": "mushroom",
+			"art": "mushroom",
+			"grade": "n",
+			"type": "grass",
+			"trait": "poison",
+			"names": [
+				"버섯 꼬마",
+				"잎사귀 버섯",
+				"버섯 용사"
+			],
+			"sig": null
+		},
+		{
+			"id": "firemonkey",
+			"art": "firemonkey",
+			"grade": "a",
+			"type": "fire",
+			"trait": "passion",
+			"names": [
+				"불씨 원숭이",
+				"불꽃 원숭이",
+				"화염 대원숭이"
+			],
+			"sig": null
+		},
+		{
+			"id": "ghostdoll",
+			"art": "ghostdoll",
+			"grade": "a",
+			"type": "dark",
+			"trait": "trick",
+			"names": [
+				"헝겊 유령 인형",
+				"마녀 모자 유령",
+				"등불 망령"
+			],
+			"sig": null
+		},
+		{
+			"id": "penguin",
+			"art": "penguin",
+			"grade": "a",
+			"type": "water",
+			"trait": "slow",
+			"names": [
+				"얼음 펭귄",
+				"서리 펭귄",
+				"서리 장군 펭귄"
+			],
+			"sig": null
+		},
+		{
+			"id": "wolf",
+			"art": "wolf",
+			"grade": "a",
+			"type": "elec",
+			"trait": "first",
+			"names": [
+				"번개 새끼 늑대",
+				"번개 늑대",
+				"천둥 늑대왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "bee",
+			"art": "bee",
+			"grade": "a",
+			"type": "grass",
+			"trait": "swarm",
+			"names": [
+				"꼬마 꿀벌 기사",
+				"꿀벌 창기사",
+				"여왕벌 대기사"
+			],
+			"sig": null
+		},
+		{
+			"id": "robot",
+			"art": "robot",
+			"grade": "a",
+			"type": "elec",
+			"trait": "tough",
+			"names": [
+				"꼬마 로봇",
+				"포탄 로봇",
+				"강철 기사 메카"
+			],
+			"sig": null
+		},
+		{
+			"id": "imp",
+			"art": "imp",
+			"grade": "r",
+			"type": "dark",
+			"trait": "trick",
+			"names": [
+				"보라 임프",
+				"그림자 임프",
+				"검은 날개 마왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "dragon",
+			"art": "dragon",
+			"grade": "r",
+			"type": "fire",
+			"trait": "mighty",
+			"names": [
+				"오렌지 드래곤",
+				"기계 날개 드래곤",
+				"강철 용왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "golem",
+			"art": "golem",
+			"grade": "r",
+			"type": "elec",
+			"trait": "puzzle",
+			"names": [
+				"꼬마 타일 골렘",
+				"128 골렘",
+				"2048 타일 골렘"
+			],
+			"sig": null
+		},
+		{
+			"id": "fox",
+			"art": "fox",
+			"grade": "r",
+			"type": "dark",
+			"trait": "agile",
+			"names": [
+				"그림자 여우",
+				"구미 닌자 여우",
+				"그림자 닌자 여우"
+			],
+			"sig": null
+		},
+		{
+			"id": "seraph",
+			"art": "seraph",
+			"grade": "h",
+			"type": "light",
+			"trait": "guard",
+			"names": [
+				"아기 날개 수호자",
+				"천상 날개 수호자",
+				"대천사 수호자"
+			],
+			"sig": null
+		},
+		{
+			"id": "princess",
+			"art": "princess",
+			"grade": "h",
+			"type": "light",
+			"trait": "cheer",
+			"names": [
+				"꼬마 공주",
+				"별 지팡이 공주",
+				"검의 여왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "starwhale",
+			"art": "starwhale",
+			"grade": "l",
+			"type": "cosmic",
+			"trait": "giant",
+			"names": [
+				"아기 별똥별",
+				"별빛 해파리",
+				"은하 고래"
+			],
+			"sig": "song"
+		},
+		{
+			"id": "phoenix",
+			"art": "phoenix",
+			"grade": "l",
+			"type": "fire",
+			"trait": "rebirth",
+			"names": [
+				"아기 불새",
+				"태양 불새",
+				"태양불꽃 피닉스"
+			],
+			"sig": "sunburst"
+		},
+		{
+			"id": "mud",
+			"art": "mud",
+			"grade": "n",
+			"type": "grass",
+			"trait": "regen",
+			"names": [
+				"질퍽이",
+				"첨벙 질퍽이",
+				"늪의 진흙 거인"
+			],
+			"sig": null
+		},
+		{
+			"id": "butterfly",
+			"art": "butterfly",
+			"grade": "n",
+			"type": "grass",
+			"trait": "agile",
+			"names": [
+				"꼬물 애벌레",
+				"무지개 번데기",
+				"무지개 나비"
+			],
+			"sig": null
+		},
+		{
+			"id": "mermaid",
+			"art": "mermaid",
+			"grade": "n",
+			"type": "water",
+			"trait": "cheer",
+			"names": [
+				"못난이 물고기",
+				"꽃단장 물고기",
+				"진주 인어 공주"
+			],
+			"sig": null
+		},
+		{
+			"id": "bunny",
+			"art": "bunny",
+			"grade": "a",
+			"type": "fire",
+			"trait": "crit",
+			"names": [
+				"꼬마 토끼 복서",
+				"깡총펀치",
+				"챔피언 깡총펀치"
+			],
+			"sig": null
+		},
+		{
+			"id": "grandpa",
+			"art": "grandpa",
+			"grade": "a",
+			"type": "elec",
+			"trait": "guts",
+			"names": [
+				"꼬부랑 할배",
+				"리어카 할배",
+				"1호선 빌런 할배"
+			],
+			"sig": null
+		},
+		{
+			"id": "gangster",
+			"art": "gangster",
+			"grade": "a",
+			"type": "elec",
+			"trait": "awe",
+			"names": [
+				"꼬마 갱스터",
+				"골목 갱스터",
+				"성공한 보스"
+			],
+			"sig": null
+		},
+		{
+			"id": "wildboy",
+			"art": "wildboy",
+			"grade": "r",
+			"type": "light",
+			"trait": "comeback",
+			"names": [
+				"들꼬마",
+				"야생 소년",
+				"각성한 들사나이"
+			],
+			"sig": null
+		},
+		{
+			"id": "ronin",
+			"art": "ronin",
+			"grade": "r",
+			"type": "elec",
+			"trait": "crit",
+			"names": [
+				"떠돌이 무사",
+				"팔검 방랑무사",
+				"사이버 검객"
+			],
+			"sig": null
+		},
+		{
+			"id": "succubus",
+			"art": "succubus",
+			"grade": "r",
+			"type": "dark",
+			"trait": "drain",
+			"names": [
+				"꼬마 몽마",
+				"매혹 서큐버스",
+				"꿈의 여왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "pierrot",
+			"art": "pierrot",
+			"grade": "r",
+			"type": "dark",
+			"trait": "trick",
+			"names": [
+				"꼬마 어릿광대",
+				"사신 광대",
+				"광대 마왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "sage",
+			"art": "sage",
+			"grade": "h",
+			"type": "cosmic",
+			"trait": "focus",
+			"names": [
+				"견습 흑마법사",
+				"별빛 흑마법사",
+				"우주의 대현자"
+			],
+			"sig": null
+		},
+		{
+			"id": "ranger",
+			"art": "ranger",
+			"grade": "l",
+			"type": "fire",
+			"trait": "cheer",
+			"names": [
+				"다섯빛 레드",
+				"다섯빛 전대",
+				"합체 거대로봇"
+			],
+			"sig": "gattai"
+		},
+		{
+			"id": "creator",
+			"art": "creator",
+			"grade": "l",
+			"type": "light",
+			"trait": "regen",
+			"names": [
+				"아기 빛방울",
+				"하늘님",
+				"창조의 빛"
+			],
+			"sig": "genesis"
+		},
+		{
+			"id": "flylord",
+			"art": "flylord",
+			"grade": "l",
+			"type": "dark",
+			"trait": "poison",
+			"names": [
+				"꼬마 파리",
+				"파리 악마",
+				"파리 대왕 벨제"
+			],
+			"sig": "flies"
+		},
+		{
+			"id": "blackcat",
+			"art": "blackcat",
+			"grade": "r",
+			"type": "dark",
+			"trait": "crit",
+			"names": [
+				"꼬마 흑묘",
+				"마법사 흑묘",
+				"보랏빛 마묘"
+			],
+			"sig": null
+		},
+		{
+			"id": "tiresnail",
+			"art": "tiresnail",
+			"grade": "n",
+			"type": "elec",
+			"trait": "tough",
+			"names": [
+				"타이어 달팽이",
+				"레이싱 달팽이",
+				"터보 휠 달팽이"
+			],
+			"sig": null
+		},
+		{
+			"id": "lazysword",
+			"art": "lazysword",
+			"grade": "r",
+			"type": "elec",
+			"trait": "comeback",
+			"names": [
+				"졸린 꼬마 검사",
+				"낮잠 검사",
+				"누워서 이기는 검성"
+			],
+			"sig": null
+		},
+		{
+			"id": "chonkcat",
+			"art": "chonkcat",
+			"grade": "n",
+			"type": "light",
+			"trait": "giant",
+			"names": [
+				"뚱냥",
+				"리본 뚱냥",
+				"방석 위 고양이 왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "cloudmonkey",
+			"art": "cloudmonkey",
+			"grade": "a",
+			"type": "water",
+			"trait": "agile",
+			"names": [
+				"솜구름 원숭이",
+				"구름 타는 원숭이",
+				"구름 신선 대원숭이"
+			],
+			"sig": null
+		},
+		{
+			"id": "tarslime",
+			"art": "tarslime",
+			"grade": "n",
+			"type": "dark",
+			"trait": "slow",
+			"names": [
+				"타르 방울",
+				"끈적 타르",
+				"타르 혓바닥 괴물"
+			],
+			"sig": null
+		},
+		{
+			"id": "yarnling",
+			"art": "yarnling",
+			"grade": "n",
+			"type": "grass",
+			"trait": "guard",
+			"names": [
+				"털실 뭉치",
+				"털실 인형",
+				"뜨개 거인"
+			],
+			"sig": null
+		},
+		{
+			"id": "swallow",
+			"art": "swallow",
+			"grade": "a",
+			"type": "dark",
+			"trait": "first",
+			"names": [
+				"그림자 아기 제비",
+				"그림자 제비",
+				"칼바람 제비왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "fallknight",
+			"art": "fallknight",
+			"grade": "h",
+			"type": "dark",
+			"trait": "comeback",
+			"names": [
+				"꼬마 견습 기사",
+				"타락한 기사",
+				"붉은 날개 타락 군주"
+			],
+			"sig": null
+		},
+		{
+			"id": "skewer",
+			"art": "skewer",
+			"grade": "n",
+			"type": "fire",
+			"trait": "crit",
+			"names": [
+				"꼬치 꼬마",
+				"꼬치 사무라이",
+				"불꽃 꼬치 장군"
+			],
+			"sig": null
+		},
+		{
+			"id": "mantis",
+			"art": "mantis",
+			"grade": "r",
+			"type": "grass",
+			"trait": "first",
+			"names": [
+				"꽃 사마귀",
+				"벚꽃 사마귀",
+				"꽃폭풍 사마귀 여왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "neonhound",
+			"art": "neonhound",
+			"grade": "r",
+			"type": "elec",
+			"trait": "agile",
+			"names": [
+				"네온 강아지",
+				"네온 하운드",
+				"네온 그림자 마견"
+			],
+			"sig": null
+		},
+		{
+			"id": "snowking",
+			"art": "snowking",
+			"grade": "n",
+			"type": "water",
+			"trait": "slow",
+			"names": [
+				"꼬마 눈사람",
+				"목도리 눈사람",
+				"눈보라 얼음왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "speakermoth",
+			"art": "speakermoth",
+			"grade": "r",
+			"type": "elec",
+			"trait": "awe",
+			"names": [
+				"스피커 꼬마 나방",
+				"우퍼 나방",
+				"메가 스피커 나방"
+			],
+			"sig": null
+		},
+		{
+			"id": "dokkaebi",
+			"art": "dokkaebi",
+			"grade": "r",
+			"type": "fire",
+			"trait": "mighty",
+			"names": [
+				"꼬마 도깨비",
+				"방망이 도깨비",
+				"대왕 도깨비"
+			],
+			"sig": null
+		},
+		{
+			"id": "thiefant",
+			"art": "thiefant",
+			"grade": "n",
+			"type": "grass",
+			"trait": "thief",
+			"names": [
+				"좀도둑 개미",
+				"보따리 개미",
+				"보물 털이 대장개미"
+			],
+			"sig": null
+		},
+		{
+			"id": "citygolem",
+			"art": "citygolem",
+			"grade": "r",
+			"type": "elec",
+			"trait": "giant",
+			"names": [
+				"꼬마 집 골렘",
+				"마을 골렘",
+				"대도시 골렘"
+			],
+			"sig": null
+		},
+		{
+			"id": "toad",
+			"art": "toad",
+			"grade": "a",
+			"type": "grass",
+			"trait": "poison",
+			"names": [
+				"독 두꺼비",
+				"늪지 두꺼비",
+				"독강의 두꺼비 폭군"
+			],
+			"sig": null
+		},
+		{
+			"id": "virus",
+			"art": "virus",
+			"grade": "r",
+			"type": "dark",
+			"trait": "poison",
+			"names": [
+				"꼬마 바이러스",
+				"변이 바이러스",
+				"재앙 바이러스"
+			],
+			"sig": null
+		},
+		{
+			"id": "dullahan",
+			"art": "dullahan",
+			"grade": "h",
+			"type": "dark",
+			"trait": "guts",
+			"names": [
+				"머리 없는 꼬마 기사",
+				"듀라한",
+				"유령마 듀라한"
+			],
+			"sig": null
+		},
+		{
+			"id": "cake",
+			"art": "cake",
+			"grade": "n",
+			"type": "light",
+			"trait": "regen",
+			"names": [
+				"딸기 조각 케이크",
+				"딸기 쇼트케이크",
+				"3단 딸기 케이크 성"
+			],
+			"sig": null
+		},
+		{
+			"id": "matcha",
+			"art": "matcha",
+			"grade": "n",
+			"type": "grass",
+			"trait": "focus",
+			"names": [
+				"말차 가루 꼬마",
+				"말차 찻잔 정령",
+				"말차 산신"
+			],
+			"sig": null
+		},
+		{
+			"id": "inkdragon",
+			"art": "inkdragon",
+			"grade": "h",
+			"type": "water",
+			"trait": "focus",
+			"names": [
+				"붓령",
+				"먹 도사",
+				"묵룡"
+			],
+			"sig": null
+		},
+		{
+			"id": "sandmuscle",
+			"art": "sandmuscle",
+			"grade": "a",
+			"type": "fire",
+			"trait": "mighty",
+			"names": [
+				"모래 꼬마",
+				"모래 역사",
+				"모래 근육 거인"
+			],
+			"sig": null
+		},
+		{
+			"id": "mochi",
+			"art": "mochi",
+			"grade": "n",
+			"type": "light",
+			"trait": "giant",
+			"names": [
+				"찹쌀 모찌",
+				"모찌 스모",
+				"모찌 요코즈나"
+			],
+			"sig": null
+		},
+		{
+			"id": "mannequin",
+			"art": "mannequin",
+			"grade": "a",
+			"type": "dark",
+			"trait": "ambush",
+			"names": [
+				"목각 인형",
+				"발차기 마네킹",
+				"꼭두각시 마네킹"
+			],
+			"sig": null
+		},
+		{
+			"id": "dreammoth",
+			"art": "dreammoth",
+			"grade": "r",
+			"type": "cosmic",
+			"trait": "trick",
+			"names": [
+				"꿈 애벌레",
+				"꿈 고치",
+				"몽환 나방"
+			],
+			"sig": null
+		},
+		{
+			"id": "peacock",
+			"art": "peacock",
+			"grade": "r",
+			"type": "light",
+			"trait": "awe",
+			"names": [
+				"아기 공작",
+				"무기 장인 공작",
+				"천 개 칼날 공작왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "manta",
+			"art": "manta",
+			"grade": "h",
+			"type": "water",
+			"trait": "guard",
+			"names": [
+				"꼬마 물고기",
+				"산호 가오리",
+				"무지개 산호 여왕 만타"
+			],
+			"sig": null
+		},
+		{
+			"id": "octomech",
+			"art": "octomech",
+			"grade": "r",
+			"type": "water",
+			"trait": "tough",
+			"names": [
+				"꼬마 문어",
+				"대포 문어 메카",
+				"요새 문어 메카"
+			],
+			"sig": null
+		},
+		{
+			"id": "gateangel",
+			"art": "gateangel",
+			"grade": "l",
+			"type": "light",
+			"trait": "guard",
+			"names": [
+				"열쇠 꼬마 천사",
+				"문지기 천사",
+				"대문 수호천사"
+			],
+			"sig": "heaven"
+		},
+		{
+			"id": "gorilla",
+			"art": "gorilla",
+			"grade": "r",
+			"type": "elec",
+			"trait": "mighty",
+			"names": [
+				"아기 고릴라",
+				"염주 고릴라",
+				"바즈라 대고릴라"
+			],
+			"sig": null
+		},
+		{
+			"id": "batmask",
+			"art": "batmask",
+			"grade": "r",
+			"type": "dark",
+			"trait": "drain",
+			"names": [
+				"박쥐 꼬마",
+				"박쥐 가면 전사",
+				"박쥐 마왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "whitedragon",
+			"art": "whitedragon",
+			"grade": "l",
+			"type": "light",
+			"trait": "awe",
+			"names": [
+				"아기 백룡",
+				"백룡",
+				"천상 백룡"
+			],
+			"sig": "breath"
+		},
+		{
+			"id": "ostrich",
+			"art": "ostrich",
+			"grade": "n",
+			"type": "elec",
+			"trait": "first",
+			"names": [
+				"번개 병아리",
+				"번개 타조",
+				"천둥 질주 타조"
+			],
+			"sig": null
+		},
+		{
+			"id": "starfish",
+			"art": "starfish",
+			"grade": "n",
+			"type": "water",
+			"trait": "regen",
+			"names": [
+				"별가사리",
+				"별가사리 오형제",
+				"산호 별가사리 왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "cursedsword",
+			"art": "cursedsword",
+			"grade": "r",
+			"type": "dark",
+			"trait": "drain",
+			"names": [
+				"녹슨 단검",
+				"저주받은 칼",
+				"보랏빛 마검"
+			],
+			"sig": null
+		},
+		{
+			"id": "dragonqueen",
+			"art": "dragonqueen",
+			"grade": "h",
+			"type": "fire",
+			"trait": "passion",
+			"names": [
+				"꼬마 용 기사",
+				"용 기사 소녀",
+				"드래곤 퀸"
+			],
+			"sig": null
+		},
+		{
+			"id": "mimic",
+			"art": "mimic",
+			"grade": "a",
+			"type": "dark",
+			"trait": "ambush",
+			"names": [
+				"보물상자",
+				"이빨 상자",
+				"황금 미믹 왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "gemturtle",
+			"art": "gemturtle",
+			"grade": "a",
+			"type": "cosmic",
+			"trait": "tough",
+			"names": [
+				"돌 거북",
+				"보석 거북",
+				"수정산 대거북"
+			],
+			"sig": null
+		},
+		{
+			"id": "flamingo",
+			"art": "flamingo",
+			"grade": "a",
+			"type": "fire",
+			"trait": "agile",
+			"names": [
+				"불꽃 아기 플라밍고",
+				"플라밍고 전사",
+				"불깃털 플라밍고 검무"
+			],
+			"sig": null
+		},
+		{
+			"id": "pigeon",
+			"art": "pigeon",
+			"grade": "n",
+			"type": "light",
+			"trait": "swarm",
+			"names": [
+				"광장 비둘기",
+				"비둘기 석상",
+				"비둘기 대석상"
+			],
+			"sig": null
+		},
+		{
+			"id": "appledragon",
+			"art": "appledragon",
+			"grade": "a",
+			"type": "grass",
+			"trait": "regen",
+			"names": [
+				"사과 꼬마",
+				"사과 뱀",
+				"사과 드래곤"
+			],
+			"sig": null
+		},
+		{
+			"id": "cybercrow",
+			"art": "cybercrow",
+			"grade": "r",
+			"type": "elec",
+			"trait": "thief",
+			"names": [
+				"사이버 꼬마 까마귀",
+				"사이버 까마귀",
+				"강철 날개 까마귀"
+			],
+			"sig": null
+		},
+		{
+			"id": "maze",
+			"art": "maze",
+			"grade": "h",
+			"type": "cosmic",
+			"trait": "puzzle",
+			"names": [
+				"미로 상자",
+				"미로 큐브",
+				"살아있는 미궁"
+			],
+			"sig": null
+		},
+		{
+			"id": "wolfhunter",
+			"art": "wolfhunter",
+			"grade": "r",
+			"type": "fire",
+			"trait": "crit",
+			"names": [
+				"꼬마 늑대 카우보이",
+				"늑대 현상금 사냥꾼",
+				"대포 늑대 사냥꾼"
+			],
+			"sig": null
+		},
+		{
+			"id": "cactus",
+			"art": "cactus",
+			"grade": "a",
+			"type": "grass",
+			"trait": "spiky",
+			"names": [
+				"꼬마 선인장",
+				"선인장 건맨",
+				"선인장 보안관"
+			],
+			"sig": null
+		},
+		{
+			"id": "gumiho",
+			"art": "gumiho",
+			"grade": "h",
+			"type": "fire",
+			"trait": "drain",
+			"names": [
+				"아기 여우",
+				"다섯 꼬리 여우",
+				"구미호"
+			],
+			"sig": null
+		},
+		{
+			"id": "orochi",
+			"art": "orochi",
+			"grade": "l",
+			"type": "dark",
+			"trait": "guts",
+			"names": [
+				"보라 뱀",
+				"쌍두 뱀",
+				"여덟 머리 오로치"
+			],
+			"sig": "eight"
+		},
+		{
+			"id": "zebra",
+			"art": "zebra",
+			"grade": "a",
+			"type": "cosmic",
+			"trait": "trick",
+			"names": [
+				"얼룩말 꼬마",
+				"쿵후 얼룩말",
+				"사이키델릭 얼룩말"
+			],
+			"sig": null
+		},
+		{
+			"id": "zombieshark",
+			"art": "zombieshark",
+			"grade": "r",
+			"type": "water",
+			"trait": "guts",
+			"names": [
+				"좀비 아기 상어",
+				"좀비 상어",
+				"뼈 상어 대왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "hotrodrat",
+			"art": "hotrodrat",
+			"grade": "a",
+			"type": "fire",
+			"trait": "first",
+			"names": [
+				"쥐 레이서",
+				"핫로드 쥐",
+				"화염 머신 쥐두목"
+			],
+			"sig": null
+		},
+		{
+			"id": "jewelqueen",
+			"art": "jewelqueen",
+			"grade": "r",
+			"type": "grass",
+			"trait": "spiky",
+			"names": [
+				"보석 딱정벌레",
+				"보석 벌레 기사",
+				"보석 곤충 여왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "panda",
+			"art": "panda",
+			"grade": "n",
+			"type": "grass",
+			"trait": "comeback",
+			"names": [
+				"아기 판다",
+				"취권 판다",
+				"술통 판다 대사부"
+			],
+			"sig": null
+		},
+		{
+			"id": "sukiyaki",
+			"art": "sukiyaki",
+			"grade": "n",
+			"type": "fire",
+			"trait": "regen",
+			"names": [
+				"꼬마 냄비",
+				"스키야키 냄비",
+				"전골 대왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "stickman",
+			"art": "stickman",
+			"grade": "a",
+			"type": "light",
+			"trait": "passion",
+			"names": [
+				"막대 인간",
+				"파워업 막대 인간",
+				"각성 막대 인간"
+			],
+			"sig": null
+		},
+		{
+			"id": "raccoon",
+			"art": "raccoon",
+			"grade": "n",
+			"type": "dark",
+			"trait": "thief",
+			"names": [
+				"쓰레기통 너구리",
+				"방패 너구리",
+				"고철 갑옷 너구리"
+			],
+			"sig": null
+		},
+		{
+			"id": "asura",
+			"art": "asura",
+			"grade": "h",
+			"type": "fire",
+			"trait": "mighty",
+			"names": [
+				"꼬마 아수라",
+				"네 팔 아수라",
+				"화염 아수라 왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "icebear",
+			"art": "icebear",
+			"grade": "n",
+			"type": "water",
+			"trait": "slow",
+			"names": [
+				"아이스크림 곰",
+				"빙수 곰",
+				"극지 아이스크림 곰"
+			],
+			"sig": null
+		},
+		{
+			"id": "lotus",
+			"art": "lotus",
+			"grade": "a",
+			"type": "grass",
+			"trait": "crit",
+			"names": [
+				"연꽃 꼬마",
+				"연꽃 저격수",
+				"연꽃 대저격수"
+			],
+			"sig": null
+		},
+		{
+			"id": "gravgoat",
+			"art": "gravgoat",
+			"grade": "r",
+			"type": "cosmic",
+			"trait": "slow",
+			"names": [
+				"아기 염소",
+				"중력 염소",
+				"중력 대산양"
+			],
+			"sig": null
+		},
+		{
+			"id": "yokaigran",
+			"art": "yokaigran",
+			"grade": "a",
+			"type": "dark",
+			"trait": "ambush",
+			"names": [
+				"꼬마 요괴 할멈",
+				"요괴 할멈",
+				"백발 대요괴"
+			],
+			"sig": null
+		},
+		{
+			"id": "lavadino",
+			"art": "lavadino",
+			"grade": "r",
+			"type": "fire",
+			"trait": "passion",
+			"names": [
+				"용암 아기 공룡",
+				"용암 공룡",
+				"화산 폭군 공룡"
+			],
+			"sig": null
+		},
+		{
+			"id": "darkness",
+			"art": "darkness",
+			"grade": "l",
+			"type": "dark",
+			"trait": "awe",
+			"names": [
+				"어둠 방울",
+				"어둠의 눈",
+				"원초적 어둠"
+			],
+			"sig": "eclipse"
+		},
+		{
+			"id": "sneaker",
+			"art": "sneaker",
+			"grade": "n",
+			"type": "dark",
+			"trait": "agile",
+			"names": [
+				"유령 운동화",
+				"쌍둥이 유령 운동화",
+				"운동화 거미 망령"
+			],
+			"sig": null
+		},
+		{
+			"id": "hauntroom",
+			"art": "hauntroom",
+			"grade": "a",
+			"type": "cosmic",
+			"trait": "ambush",
+			"names": [
+				"유령 의자",
+				"유령 서재",
+				"유령의 방"
+			],
+			"sig": null
+		},
+		{
+			"id": "mossknight",
+			"art": "mossknight",
+			"grade": "n",
+			"type": "grass",
+			"trait": "guts",
+			"names": [
+				"이끼 해골 꼬마",
+				"이끼 해골 기사",
+				"이끼 무덤 기사"
+			],
+			"sig": null
+		},
+		{
+			"id": "emberdeer",
+			"art": "emberdeer",
+			"grade": "r",
+			"type": "fire",
+			"trait": "spiky",
+			"names": [
+				"잿불 아기 사슴",
+				"잿불 사슴",
+				"잿불 대록"
+			],
+			"sig": null
+		},
+		{
+			"id": "chimera",
+			"art": "chimera",
+			"grade": "l",
+			"type": "cosmic",
+			"trait": "mighty",
+			"names": [
+				"꼬마 회오리",
+				"회오리 키메라",
+				"폭풍의 키메라"
+			],
+			"sig": "storm"
+		},
+		{
+			"id": "paperbird",
+			"art": "paperbird",
+			"grade": "n",
+			"type": "light",
+			"trait": "agile",
+			"names": [
+				"종이 별",
+				"종이학",
+				"종이바람 정령"
+			],
+			"sig": null
+		},
+		{
+			"id": "drillmole",
+			"art": "drillmole",
+			"grade": "a",
+			"type": "elec",
+			"trait": "ambush",
+			"names": [
+				"꼬마 광부 두더지",
+				"증기 두더지",
+				"굴착 두더지 전차"
+			],
+			"sig": null
+		},
+		{
+			"id": "bear",
+			"art": "bear",
+			"grade": "a",
+			"type": "fire",
+			"trait": "comeback",
+			"names": [
+				"이불 쓴 곰",
+				"사냥꾼 곰",
+				"광폭 붉은 곰"
+			],
+			"sig": null
+		},
+		{
+			"id": "bamboo",
+			"art": "bamboo",
+			"grade": "a",
+			"type": "grass",
+			"trait": "regen",
+			"names": [
+				"대나무 꼬마",
+				"대나무 무사",
+				"대나무 골렘 장군"
+			],
+			"sig": null
+		},
+		{
+			"id": "beetle",
+			"art": "beetle",
+			"grade": "a",
+			"type": "elec",
+			"trait": "tough",
+			"names": [
+				"꼬마 풍뎅이",
+				"장수풍뎅이",
+				"강철 뿔 풍뎅이"
+			],
+			"sig": null
+		},
+		{
+			"id": "assassin",
+			"art": "assassin",
+			"grade": "h",
+			"type": "dark",
+			"trait": "crit",
+			"names": [
+				"꼬마 그림자",
+				"언데드 암살자",
+				"사신 암살자"
+			],
+			"sig": null
+		},
+		{
+			"id": "icegolem",
+			"art": "icegolem",
+			"grade": "a",
+			"type": "water",
+			"trait": "slow",
+			"names": [
+				"얼음 큐브",
+				"얼음 물고기 수호자",
+				"빙하 골렘"
+			],
+			"sig": null
+		},
+		{
+			"id": "skydragon",
+			"art": "skydragon",
+			"grade": "l",
+			"type": "water",
+			"trait": "guard",
+			"names": [
+				"잎사귀 애벌레",
+				"아기 청룡",
+				"진주룡"
+			],
+			"sig": "pearl"
+		},
+		{
+			"id": "sparrows",
+			"art": "sparrows",
+			"grade": "n",
+			"type": "light",
+			"trait": "swarm",
+			"names": [
+				"꼬마 참새 병사",
+				"참새 소대",
+				"참새 대군단"
+			],
+			"sig": null
+		},
+		{
+			"id": "sonicdragon",
+			"art": "sonicdragon",
+			"grade": "h",
+			"type": "elec",
+			"trait": "awe",
+			"names": [
+				"아기 음파룡",
+				"음파룡",
+				"청색 폭음룡"
+			],
+			"sig": null
+		},
+		{
+			"id": "tengu",
+			"art": "tengu",
+			"grade": "a",
+			"type": "light",
+			"trait": "agile",
+			"names": [
+				"초밥 꼬마",
+				"초밥 텐구",
+				"대텐구"
+			],
+			"sig": null
+		},
+		{
+			"id": "soccerlizard",
+			"art": "soccerlizard",
+			"grade": "a",
+			"type": "fire",
+			"trait": "first",
+			"names": [
+				"꼬마 축구 도마뱀",
+				"축구 도마뱀",
+				"슈퍼 슛 리자드"
+			],
+			"sig": null
+		},
+		{
+			"id": "curry",
+			"art": "curry",
+			"grade": "n",
+			"type": "fire",
+			"trait": "giant",
+			"names": [
+				"카레 냄비",
+				"카레 덮밥 몬스터",
+				"카레 골렘"
+			],
+			"sig": null
+		},
+		{
+			"id": "coconut",
+			"art": "coconut",
+			"grade": "n",
+			"type": "grass",
+			"trait": "tough",
+			"names": [
+				"코코넛 새싹",
+				"코코넛 나무",
+				"코코넛 대야수"
+			],
+			"sig": null
+		},
+		{
+			"id": "talmask",
+			"art": "talmask",
+			"grade": "r",
+			"type": "dark",
+			"trait": "trick",
+			"names": [
+				"탈 꼬마",
+				"탈춤 귀신",
+				"백 개 탈 귀신"
+			],
+			"sig": null
+		},
+		{
+			"id": "sunyoyo",
+			"art": "sunyoyo",
+			"grade": "r",
+			"type": "light",
+			"trait": "focus",
+			"names": [
+				"해님 요요",
+				"요요 곡예사",
+				"태양 요요 마스터"
+			],
+			"sig": null
+		},
+		{
+			"id": "windrhino",
+			"art": "windrhino",
+			"grade": "a",
+			"type": "elec",
+			"trait": "passion",
+			"names": [
+				"태엽 코뿔소",
+				"깃발 태엽 코뿔소",
+				"황금 태엽 전차"
+			],
+			"sig": null
+		},
+		{
+			"id": "rabbitcop",
+			"art": "rabbitcop",
+			"grade": "r",
+			"type": "elec",
+			"trait": "guard",
+			"names": [
+				"꼬마 토끼 순경",
+				"토끼 경찰",
+				"사이버 토끼 특공대"
+			],
+			"sig": null
+		},
+		{
+			"id": "casinobunny",
+			"art": "casinobunny",
+			"grade": "h",
+			"type": "cosmic",
+			"trait": "gamble",
+			"names": [
+				"꼬마 토끼 마술사",
+				"카지노 토끼",
+				"카지노 여왕 토끼"
+			],
+			"sig": null
+		},
+		{
+			"id": "pianogator",
+			"art": "pianogator",
+			"grade": "a",
+			"type": "water",
+			"trait": "cheer",
+			"names": [
+				"아기 악어",
+				"노래하는 악어",
+				"피아노 악어"
+			],
+			"sig": null
+		},
+		{
+			"id": "jellydragon",
+			"art": "jellydragon",
+			"grade": "a",
+			"type": "light",
+			"trait": "cheer",
+			"names": [
+				"젤리 아기 용",
+				"리본 젤리 용",
+				"선물 젤리 드래곤"
+			],
+			"sig": null
+		},
+		{
+			"id": "bonedog",
+			"art": "bonedog",
+			"grade": "r",
+			"type": "dark",
+			"trait": "awe",
+			"names": [
+				"뼈다구 멍멍",
+				"해골 개",
+				"지옥불 헬하운드"
+			],
+			"sig": null
+		},
+		{
+			"id": "sunlion",
+			"art": "sunlion",
+			"grade": "n",
+			"type": "grass",
+			"trait": "regen",
+			"names": [
+				"해바라기 아기 사자",
+				"해바라기 사자",
+				"해바라기 사자왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "pirate",
+			"art": "pirate",
+			"grade": "h",
+			"type": "water",
+			"trait": "thief",
+			"names": [
+				"꼬마 해적",
+				"해적 선장",
+				"유령 선장"
+			],
+			"sig": null
+		},
+		{
+			"id": "burger",
+			"art": "burger",
+			"grade": "n",
+			"type": "fire",
+			"trait": "giant",
+			"names": [
+				"햄버거 꼬마",
+				"햄버거 사장",
+				"햄버거 재벌 회장"
+			],
+			"sig": null
+		},
+		{
+			"id": "perfume",
+			"art": "perfume",
+			"grade": "r",
+			"type": "light",
+			"trait": "focus",
+			"names": [
+				"향수병",
+				"향수 정령",
+				"향기의 여신"
+			],
+			"sig": null
+		},
+		{
+			"id": "scarecrow",
+			"art": "scarecrow",
+			"grade": "n",
+			"type": "grass",
+			"trait": "awe",
+			"names": [
+				"허수아비 소녀",
+				"낫 든 허수아비",
+				"수확의 허수아비"
+			],
+			"sig": null
+		},
+		{
+			"id": "tiger",
+			"art": "tiger",
+			"grade": "a",
+			"type": "fire",
+			"trait": "mighty",
+			"names": [
+				"아기 호랑이",
+				"호랑이 레슬러",
+				"챔피언 호랑이"
+			],
+			"sig": null
+		},
+		{
+			"id": "rooster",
+			"art": "rooster",
+			"grade": "a",
+			"type": "fire",
+			"trait": "first",
+			"names": [
+				"병아리 무사",
+				"창 든 수탉",
+				"수탉 대장군"
+			],
+			"sig": null
+		},
+		{
+			"id": "hopebringer",
+			"art": "hopebringer",
+			"grade": "h",
+			"type": "light",
+			"trait": "comeback",
+			"names": [
+				"꼬마 망토",
+				"희망 견습 영웅",
+				"무지개 희망브링어"
+			],
+			"sig": null
+		},
+		{
+			"id": "scorpion",
+			"art": "scorpion",
+			"grade": "r",
+			"type": "fire",
+			"trait": "thief",
+			"names": [
+				"꼬마 전갈 행상",
+				"사막 전갈 상인",
+				"대상단 전갈왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "wishbell",
+			"art": "wishbell",
+			"grade": "l",
+			"type": "light",
+			"trait": "cheer",
+			"names": [
+				"소원 방울",
+				"소원의 종",
+				"천 소원 신종"
+			],
+			"sig": "wish"
+		},
+		{
+			"id": "brickman",
+			"art": "brickman",
+			"grade": "a",
+			"type": "grass",
+			"trait": "puzzle",
+			"names": [
+				"블록 꼬마",
+				"블록 파이터",
+				"브릭 마스터"
+			],
+			"sig": null
+		},
+		{
+			"id": "bonefish",
+			"art": "bonefish",
+			"grade": "r",
+			"type": "water",
+			"trait": "spiky",
+			"names": [
+				"뼈복이",
+				"가시 뼈복어",
+				"망령 뼈복어왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "sawshark",
+			"art": "sawshark",
+			"grade": "h",
+			"type": "water",
+			"trait": "crit",
+			"names": [
+				"톱니 아기 상어",
+				"체인톱 상어",
+				"체인톱 메갈로돈"
+			],
+			"sig": null
+		},
+		{
+			"id": "genie",
+			"art": "genie",
+			"grade": "h",
+			"type": "dark",
+			"trait": "trick",
+			"names": [
+				"꼬마 지니",
+				"자수정 지니",
+				"초승달 대지니"
+			],
+			"sig": null
+		},
+		{
+			"id": "waffle",
+			"art": "waffle",
+			"grade": "a",
+			"type": "light",
+			"trait": "regen",
+			"names": [
+				"하트 와플",
+				"와플 소녀",
+				"황금 와플 공주"
+			],
+			"sig": null
+		},
+		{
+			"id": "ramen",
+			"art": "ramen",
+			"grade": "a",
+			"type": "fire",
+			"trait": "passion",
+			"names": [
+				"라멘 꼬마",
+				"면발 무사",
+				"라멘 대마왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "ladybug",
+			"art": "ladybug",
+			"grade": "r",
+			"type": "grass",
+			"trait": "guts",
+			"names": [
+				"무당 꼬마",
+				"무당 복서",
+				"무당 권왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "glider",
+			"art": "glider",
+			"grade": "r",
+			"type": "elec",
+			"trait": "agile",
+			"names": [
+				"찌릿 날다람쥐",
+				"번개 활공 다람쥐",
+				"천둥 글라이더"
+			],
+			"sig": null
+		},
+		{
+			"id": "pegasus",
+			"art": "pegasus",
+			"grade": "l",
+			"type": "fire",
+			"trait": "first",
+			"names": [
+				"불꽃 망아지",
+				"화염 천마",
+				"폭렬 흑페가수스"
+			],
+			"sig": "gallop"
+		},
+		{
+			"id": "ironlord",
+			"art": "ironlord",
+			"grade": "l",
+			"type": "dark",
+			"trait": "focus",
+			"names": [
+				"철가면 꼬마",
+				"철의 마도사",
+				"철의 마도군주"
+			],
+			"sig": "throne"
+		},
+		{
+			"id": "remotedog",
+			"art": "remotedog",
+			"grade": "n",
+			"type": "elec",
+			"trait": "slow",
+			"names": [
+				"리모컨 멍",
+				"채널 닥스",
+				"일시정지 닥스훈트"
+			],
+			"sig": null
+		},
+		{
+			"id": "yamsanta",
+			"art": "yamsanta",
+			"grade": "n",
+			"type": "fire",
+			"trait": "swarm",
+			"names": [
+				"고구마 꼬마",
+				"군고구마 산타",
+				"군고구마 썰매왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "boba",
+			"art": "boba",
+			"grade": "n",
+			"type": "water",
+			"trait": "regen",
+			"names": [
+				"보바 꼬마",
+				"보바 마법사",
+				"버블티 대마법사"
+			],
+			"sig": null
+		},
+		{
+			"id": "ironbrella",
+			"art": "ironbrella",
+			"grade": "a",
+			"type": "elec",
+			"trait": "guard",
+			"names": [
+				"우산 꼬마",
+				"강철 우산",
+				"폭풍 요새 우산"
+			],
+			"sig": null
+		},
+		{
+			"id": "pinkgoblin",
+			"art": "pinkgoblin",
+			"grade": "r",
+			"type": "fire",
+			"trait": "mighty",
+			"names": [
+				"망치 꼬마 고블린",
+				"별망치 고블린",
+				"로켓 해머 고블린"
+			],
+			"sig": null
+		},
+		{
+			"id": "scrapgenius",
+			"art": "scrapgenius",
+			"grade": "r",
+			"type": "elec",
+			"trait": "puzzle",
+			"names": [
+				"고물 꼬마",
+				"고철 발명가",
+				"스크랩 거신"
+			],
+			"sig": null
+		},
+		{
+			"id": "frostarm",
+			"art": "frostarm",
+			"grade": "r",
+			"type": "water",
+			"trait": "ambush",
+			"names": [
+				"눈모자 꼬마",
+				"의수 사냥꾼",
+				"빙결 의수 집행자"
+			],
+			"sig": null
+		},
+		{
+			"id": "maid",
+			"art": "maid",
+			"grade": "h",
+			"type": "light",
+			"trait": "crit",
+			"names": [
+				"견습 메이드",
+				"은쟁반 메이드",
+				"무기고 메이드장"
+			],
+			"sig": null
+		},
+		{
+			"id": "obsidcrab",
+			"art": "obsidcrab",
+			"grade": "h",
+			"type": "dark",
+			"trait": "tough",
+			"names": [
+				"흑요석 꼬마게",
+				"흑요석 집게",
+				"흑요석 황제 왕게"
+			],
+			"sig": null
+		},
+		{
+			"id": "hellmage",
+			"art": "hellmage",
+			"grade": "h",
+			"type": "fire",
+			"trait": "gamble",
+			"names": [
+				"꼬마 마술사",
+				"불꽃 카드 마술사",
+				"지옥 포털 대마술사"
+			],
+			"sig": null
+		},
+		{
+			"id": "earth",
+			"art": "earth",
+			"grade": "l",
+			"type": "cosmic",
+			"trait": "guard",
+			"names": [
+				"아기 지구",
+				"푸른 지구",
+				"달의 수호 지구신"
+			],
+			"sig": "orbit"
+		},
+		{
+			"id": "seagod",
+			"art": "seagod",
+			"grade": "l",
+			"type": "water",
+			"trait": "awe",
+			"names": [
+				"산호 꼬마",
+				"삼지창 해룡전사",
+				"황금 산호 해신"
+			],
+			"sig": "tsunami"
+		},
+		{
+			"id": "analogpc",
+			"art": "analogpc",
+			"grade": "l",
+			"type": "elec",
+			"trait": "focus",
+			"names": [
+				"꼬마 386",
+				"걸어 다니는 메인프레임",
+				"아날로그 컴퓨터 신"
+			],
+			"sig": "reboot"
+		},
+		{
+			"id": "tissue",
+			"art": "tissue",
+			"grade": "n",
+			"type": "water",
+			"trait": "guts",
+			"names": [
+				"두루마리 꼬마",
+				"휴지 권법가",
+				"두루마리 대장군"
+			],
+			"sig": null
+		},
+		{
+			"id": "jailgorilla",
+			"art": "jailgorilla",
+			"grade": "a",
+			"type": "dark",
+			"trait": "giant",
+			"names": [
+				"게으른 꼬마 죄수",
+				"쇠공 고릴라",
+				"감옥왕 고릴라"
+			],
+			"sig": null
+		},
+		{
+			"id": "camel",
+			"art": "camel",
+			"grade": "r",
+			"type": "grass",
+			"trait": "regen",
+			"names": [
+				"새싹 아기 낙타",
+				"야자수 낙타",
+				"오아시스 대낙타"
+			],
+			"sig": null
+		},
+		{
+			"id": "filmghost",
+			"art": "filmghost",
+			"grade": "r",
+			"type": "dark",
+			"trait": "trick",
+			"names": [
+				"잉크 꼬마",
+				"필름 사회자",
+				"필름 유령 감독"
+			],
+			"sig": null
+		},
+		{
+			"id": "chandelier",
+			"art": "chandelier",
+			"grade": "h",
+			"type": "fire",
+			"trait": "drain",
+			"names": [
+				"촛불 정령",
+				"촛대 귀부인",
+				"유령 샹들리에"
+			],
+			"sig": null
+		},
+		{
+			"id": "maskghost",
+			"art": "maskghost",
+			"grade": "h",
+			"type": "dark",
+			"trait": "ambush",
+			"names": [
+				"가면 꼬마",
+				"가면 자객",
+				"천의 가면 유령"
+			],
+			"sig": null
+		},
+		{
+			"id": "seraphant",
+			"art": "seraphant",
+			"grade": "l",
+			"type": "light",
+			"trait": "cheer",
+			"names": [
+				"아기 천사 코끼리",
+				"구름 날개 코끼리",
+				"세라판트"
+			],
+			"sig": "halo"
+		},
+		{
+			"id": "paladin",
+			"art": "paladin",
+			"grade": "l",
+			"type": "light",
+			"trait": "guard",
+			"names": [
+				"꼬마 성기사",
+				"맹세의 성기사",
+				"빛과 어둠의 양면 기사"
+			],
+			"sig": "duality"
+		},
+		{
+			"id": "timecat",
+			"art": "timecat",
+			"grade": "l",
+			"type": "cosmic",
+			"trait": "focus",
+			"names": [
+				"회중시계 냥",
+				"모래시계 냥",
+				"시간신 고양이"
+			],
+			"sig": "chrono"
+		},
+		{
+			"id": "crtghost",
+			"art": "crtghost",
+			"grade": "h",
+			"type": "elec",
+			"trait": "trick",
+			"names": [
+				"꼬마 브라운관",
+				"브라운관 귀신",
+				"지지직 귀신 여왕"
+			],
+			"sig": null
+		},
+		{
+			"id": "stagsamurai",
+			"art": "stagsamurai",
+			"grade": "h",
+			"type": "grass",
+			"trait": "crit",
+			"names": [
+				"흑철 사슴벌레",
+				"사슴벌레 무사",
+				"흑철 쌍검 사무라이"
+			],
+			"sig": null
+		},
+		{
+			"id": "leviathan",
+			"art": "leviathan",
+			"grade": "h",
+			"type": "water",
+			"trait": "giant",
+			"names": [
+				"아기 해룡",
+				"산호뿔 해룡",
+				"심해 레비아탄"
+			],
+			"sig": null
+		},
+		{
+			"id": "opalflame",
+			"art": "opalflame",
+			"grade": "r",
+			"type": "fire",
+			"trait": "passion",
+			"names": [
+				"모닥불 꼬마",
+				"푸른 도깨비불",
+				"오팔 날개 불꽃"
+			],
+			"sig": null
+		},
+		{
+			"id": "emotion",
+			"art": "emotion",
+			"grade": "r",
+			"type": "light",
+			"trait": "cheer",
+			"names": [
+				"기분 방울 셋",
+				"감정 소용돌이",
+				"다섯 감정의 정령"
+			],
+			"sig": null
+		},
+		{
+			"id": "peachdevil",
+			"art": "peachdevil",
+			"grade": "r",
+			"type": "dark",
+			"trait": "drain",
+			"names": [
+				"복숭아 꼬마 악마",
+				"복숭아 마녀",
+				"복숭아 대악마"
+			],
+			"sig": null
+		},
+		{
+			"id": "spaceclimber",
+			"art": "spaceclimber",
+			"grade": "a",
+			"type": "cosmic",
+			"trait": "agile",
+			"names": [
+				"꼬마 우주 등반가",
+				"운석 산악인",
+				"은하 정상 정복자"
+			],
+			"sig": null
+		},
+		{
+			"id": "steamdino",
+			"art": "steamdino",
+			"grade": "a",
+			"type": "fire",
+			"trait": "first",
+			"names": [
+				"증기 꼬마 공룡",
+				"증기 박치기 공룡",
+				"증기기관 박치기 대룡"
+			],
+			"sig": null
+		},
+		{
+			"id": "guitarape",
+			"art": "guitarape",
+			"grade": "a",
+			"type": "elec",
+			"trait": "slow",
+			"names": [
+				"우쿨렐레 꼬마",
+				"기타 오랑우탄",
+				"록스타 오랑우탄"
+			],
+			"sig": null
+		},
+		{
+			"id": "banana",
+			"art": "banana",
+			"grade": "n",
+			"type": "grass",
+			"trait": "poison",
+			"names": [
+				"바나나 봉투",
+				"쓰레기 봉투 괴물",
+				"쓰레기산 거인"
+			],
+			"sig": null
+		},
+		{
+			"id": "coingent",
+			"art": "coingent",
+			"grade": "n",
+			"type": "light",
+			"trait": "gamble",
+			"names": [
+				"동전 꼬마",
+				"금화 신사",
+				"황금 코인 백작"
+			],
+			"sig": null
+		}
+	]
+}

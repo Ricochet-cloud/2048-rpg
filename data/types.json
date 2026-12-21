@@ -1,0 +1,45 @@
+{
+	"from": "Demon-2048",
+	"made": "tools/import_demon2048.js",
+	"types": {
+		"water": {
+			"name": "물",
+			"c": "#3d8be0"
+		},
+		"fire": {
+			"name": "불",
+			"c": "#e8602e"
+		},
+		"grass": {
+			"name": "풀",
+			"c": "#47a843"
+		},
+		"elec": {
+			"name": "번개",
+			"c": "#e2bb1f"
+		},
+		"light": {
+			"name": "빛",
+			"c": "#f1dc8a"
+		},
+		"dark": {
+			"name": "어둠",
+			"c": "#7a52b8"
+		},
+		"cosmic": {
+			"name": "코스믹",
+			"c": "#c66ce0"
+		}
+	},
+	"beats": {
+		"water": "fire",
+		"fire": "grass",
+		"grass": "elec",
+		"elec": "water",
+		"light": "dark",
+		"dark": "light"
+	},
+	"strong": 1.5,
+	"weak": 0.75,
+	"note": "cosmic 은 공격·방어 모두 1배"
+}

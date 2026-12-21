@@ -1,0 +1,9 @@
+# Godot
+.godot/
+*.translation
+export/
+# Demon-2048 에서 복사해 오는 그림 (tools/import_demon2048.js --art 로 만들어요)
+assets/monsters/
+assets/battle/fx/
+assets/battle/rage/
+assets/ui/types/
