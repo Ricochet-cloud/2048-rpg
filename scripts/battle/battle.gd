@@ -58,7 +58,9 @@ func _fighter(m: Dictionary) -> Dictionary:
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# CanvasLayer 아래라서 앵커가 안 먹어요: 화면 크기를 직접 맞춰요
+	_fit()
+	get_viewport().size_changed.connect(_fit)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	skill_btn = Button.new()
 	skill_btn.focus_mode = Control.FOCUS_NONE
@@ -66,6 +68,13 @@ func _ready() -> void:
 	skill_btn.size = Vector2(124, 36)
 	skill_btn.pressed.connect(_use_skill)
 	add_child(skill_btn)
+
+
+func _fit() -> void:
+	position = Vector2.ZERO
+	size = get_viewport_rect().size
+	if skill_btn:
+		skill_btn.position = Vector2(size.x - 140, BOARD_Y + BOARD_SIZE + 8)
 
 
 func _new_puzzle() -> void:
