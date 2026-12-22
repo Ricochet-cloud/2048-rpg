@@ -9,8 +9,9 @@ const Board := preload("res://scripts/battle/board_2048.gd")
 const BAL := {"hp": 3.0, "atk": 0.25, "fast": 5.0, "fast_mul": 1.5, "combo": 0.1, "combo_max": 5, "gauge_merge": 10}
 const STAGE_MUL := [0.6, 0.8, 1.0]
 const SHEET_CELL := 112
-const BOARD_Y := 300.0
-const BOARD_SIZE := 280.0
+const TOP_H := 320.0      # 위 화면 높이 (main.gd 와 같아요)
+const BOARD_Y := TOP_H + 44.0
+const BOARD_SIZE := 232.0
 const TILE_COLORS := {2: "#eee4da", 4: "#ede0c8", 8: "#f2b179", 16: "#f59563", 32: "#f67c5f", 64: "#f65e3b", 128: "#edcf72", 256: "#edcc61"}
 
 var me: Dictionary
@@ -64,8 +65,8 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	skill_btn = Button.new()
 	skill_btn.focus_mode = Control.FOCUS_NONE
-	skill_btn.position = Vector2(220, BOARD_Y + BOARD_SIZE + 8)
-	skill_btn.size = Vector2(124, 36)
+	skill_btn.position = Vector2(220, BOARD_Y + BOARD_SIZE + 6)
+	skill_btn.size = Vector2(124, 30)
 	skill_btn.pressed.connect(_use_skill)
 	add_child(skill_btn)
 
@@ -74,7 +75,7 @@ func _fit() -> void:
 	position = Vector2.ZERO
 	size = get_viewport_rect().size
 	if skill_btn:
-		skill_btn.position = Vector2(size.x - 140, BOARD_Y + BOARD_SIZE + 8)
+		skill_btn.position = Vector2(size.x - 140, BOARD_Y + BOARD_SIZE + 6)
 
 
 func _new_puzzle() -> void:
@@ -197,9 +198,10 @@ func _draw() -> void:
 		return
 	var font := get_theme_default_font()
 	var w := size.x
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#cfe8b0"))
-	draw_rect(Rect2(0, 0, w, BOARD_Y - 30), Color("#a6d8f0"))
-	draw_rect(Rect2(0, 190, w, BOARD_Y - 220), Color("#8fc46a"))
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#f4ead5"))
+	draw_rect(Rect2(0, 0, w, TOP_H), Color("#a6d8f0"))
+	draw_rect(Rect2(0, 190, w, TOP_H - 190), Color("#8fc46a"))
+	draw_rect(Rect2(0, TOP_H, w, 6), Color("#2b2233"))
 	# 남은 시간
 	var tcol := Color("#c0392b") if time_left < 10.0 else Color("#2b2b2b")
 	draw_string(font, Vector2(w / 2 - 20, 24), "%d초" % ceili(maxf(time_left, 0.0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, tcol)
@@ -231,10 +233,10 @@ func _draw() -> void:
 			if v >= target:
 				draw_rect(r, Color("#ffd700"), false, 3.0)
 	# 기술 게이지
-	var gy := BOARD_Y + BOARD_SIZE + 14
+	var gy := BOARD_Y + BOARD_SIZE + 10
 	draw_rect(Rect2(16, gy, 190, 14), Color("#555555"))
 	draw_rect(Rect2(16, gy, 190 * me.gauge / 100.0, 14), Color("#f1c40f"))
-	draw_string(font, Vector2(16, gy + 30), "게이지: 숫자를 합칠 때마다 +10", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#555555"))
+	draw_string(font, Vector2(16, gy + 26), "숫자를 합칠 때마다 게이지 +10", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#555555"))
 	# 알림 글자
 	if msg != "" and (msg_t > 0.0 or over):
 		var fs2 := 24 if over else 14

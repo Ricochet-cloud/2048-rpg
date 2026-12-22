@@ -8,13 +8,13 @@ func _ready() -> void:
 	layer = 20
 	var vs := get_viewport().get_visible_rect().size
 	var cx := 16.0 + SIZE
-	var cy := vs.y - 190.0
+	var cy := vs.y - 110.0
 	_btn("▲", Vector2(cx, cy - SIZE), "move_up")
 	_btn("▼", Vector2(cx, cy + SIZE), "move_down")
 	_btn("◀", Vector2(cx - SIZE, cy), "move_left")
 	_btn("▶", Vector2(cx + SIZE, cy), "move_right")
-	_btn("A", Vector2(vs.x - 16 - SIZE - 8, cy - 18), "accept", true)
-	_btn("B", Vector2(vs.x - 16 - SIZE * 2 - 16, cy + 30), "cancel", true)
+	_btn("A", Vector2(vs.x - 16 - SIZE - 4, cy - 34), "accept", true)
+	_btn("B", Vector2(vs.x - 16 - SIZE * 2 - 16, cy + 14), "cancel", true)
 
 
 func _btn(label: String, pos: Vector2, action: String, circle := false) -> void:

@@ -7,6 +7,7 @@ var flags: Dictionary = {}      # 이야기 진행 표시
 var place: String = "dumul_town"
 var pos: Vector2i = Vector2i(-1, -1)   # -1 이면 맵의 시작 자리
 var busy := false               # 대화 중에는 못 움직여요
+var party: Array = [{"id": "slime64", "stage": 2}]   # 임시 파티 (첫 알을 받으면 바뀌어요)
 
 
 func _ready() -> void:
@@ -29,10 +30,17 @@ func _setup_input() -> void:
 			InputMap.action_add_event(action, ev)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k and k.pressed and not k.echo and k.keycode == KEY_F11:
+		var full := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+
 func save_game() -> void:
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"v": 1, "flags": flags, "place": place, "pos": [pos.x, pos.y]}))
+		f.store_string(JSON.stringify({"v": 1, "flags": flags, "party": party, "place": place, "pos": [pos.x, pos.y]}))
 
 
 func load_game() -> void:
@@ -42,5 +50,6 @@ func load_game() -> void:
 	if v is Dictionary:
 		flags = v.get("flags", {})
 		place = v.get("place", place)
+		party = v.get("party", party)
 		var p: Array = v.get("pos", [-1, -1])
 		pos = Vector2i(int(p[0]), int(p[1]))

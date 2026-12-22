@@ -11,7 +11,8 @@ var view
 var player
 var npcs: Dictionary = {}     # Vector2i -> { node, data }
 var things: Dictionary = {}   # Vector2i -> 대사 키
-var dialog
+var dialog          # 아래 화면 대화창 (main 이 넣어 줘요)
+var host            # main.gd (배틀을 띄워 줘요)
 
 
 func _ready() -> void:
@@ -57,10 +58,6 @@ func _ready() -> void:
 	cam.position_smoothing_speed = 10.0
 	player.add_child(cam)
 
-	dialog = preload("res://scripts/ui/dialogue_box.gd").new()
-	add_child(dialog)
-	if DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") or OS.has_feature("web") or OS.has_feature("show_pad"):
-		add_child(preload("res://scripts/ui/touch_pad.gd").new())
 	var banner := preload("res://scripts/ui/place_banner.gd").new()
 	add_child(banner)
 	banner.show_name(map.get("name", ""))
@@ -91,17 +88,7 @@ func _on_interact(p: Vector2i) -> void:
 			Game.save_game()
 
 
-## 배틀은 맵 위에 덮어서 띄우고, 끝나면 지워져요
+## 배틀은 두 화면 전체에 덮어서 띄워요 (main 이 맡아요)
 func _start_battle(b: Dictionary) -> void:
-	Game.busy = true
-	var layer := CanvasLayer.new()
-	layer.layer = 30
-	add_child(layer)
-	var battle = preload("res://scripts/battle/battle.gd").new()
-	layer.add_child(battle)
-	battle.start(b.me, b.foe, b.get("opt", {}))
-	var won: bool = await battle.finished
-	layer.queue_free()
-	await get_tree().process_frame
-	Game.busy = false
+	var won: bool = await host.start_battle(b)
 	dialog.say("", Data.lines("battle_win" if won else "battle_lose"))

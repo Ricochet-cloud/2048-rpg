@@ -10,7 +10,7 @@ func _initialize() -> void:
 	var main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	await _frames(20)
-	var world = main.get_child(0)
+	var world = main.world
 	if mode == "battle":
 		var daon: Dictionary = {}
 		for n in world.map.npcs:
@@ -18,10 +18,13 @@ func _initialize() -> void:
 				daon = n
 		world._start_battle(daon.battle)
 		await _frames(10)
-		var b = world.get_child(world.get_child_count() - 1).get_child(0)
+		var b = main.get_child(main.get_child_count() - 1).get_child(0)
 		for d in ["left", "up", "right", "down"]:
 			b._move(d)
 		await _frames(30)
+	if mode == "talk":
+		main.dialog.say("다온", ["들길에서 몬스터가 내 도토리 바구니를 가져갔어…"])
+		await _frames(90)
 	root.get_texture().get_image().save_png(out)
 	print("찍음: ", out)
 	quit()

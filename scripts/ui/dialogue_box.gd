@@ -27,11 +27,12 @@ func _ready() -> void:
 	sb.content_margin_top = 8
 	sb.content_margin_bottom = 10
 	panel.add_theme_stylebox_override("panel", sb)
-	panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	# 두 칸 화면: 아래 화면 맨 위 (위 화면 320 + 경첩 6)
+	panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	panel.offset_left = 8
 	panel.offset_right = -8
-	panel.offset_top = -118
-	panel.offset_bottom = -8
+	panel.offset_top = 334
+	panel.offset_bottom = 444
 	add_child(panel)
 	var box := VBoxContainer.new()
 	panel.add_child(box)
@@ -81,7 +82,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not panel.visible:
 		return
 	var st := event as InputEventScreenTouch
-	var tap := st != null and st.pressed and st.position.y > get_viewport().get_visible_rect().size.y - 130
+	var tap := st != null and st.pressed and st.position.y > 320.0 and st.position.y < 450.0
 	if event.is_action_pressed("accept") or tap:
 		get_viewport().set_input_as_handled()
 		if _shown < text_label.get_total_character_count():

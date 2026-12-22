@@ -11,6 +11,9 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	if moving or Game.busy:
 		return
+	if Input.is_action_just_pressed("accept"):
+		interact.emit(front())
+		return
 	var dir := ""
 	for d in ["up", "down", "left", "right"]:
 		if Input.is_action_pressed("move_" + d):
@@ -24,10 +27,3 @@ func _process(delta: float) -> void:
 			await step_to(to)
 			stepped.emit(grid)
 
-
-func _unhandled_input(event: InputEvent) -> void:
-	if moving or Game.busy:
-		return
-	if event.is_action_pressed("accept"):
-		get_viewport().set_input_as_handled()
-		interact.emit(front())
