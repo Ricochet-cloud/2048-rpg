@@ -81,8 +81,27 @@ func _on_interact(p: Vector2i) -> void:
 		var back := {"up": "down", "down": "up", "left": "right", "right": "left"}
 		n.node.face(back[player.facing])
 		dialog.say(n.data.name, Data.lines(n.data.talk))
+		if n.data.has("battle"):
+			await dialog.finished
+			_start_battle(n.data.battle)
 	elif things.has(p):
 		var key: String = things[p]
 		dialog.say("", Data.lines(key))
 		if key == "spring":
 			Game.save_game()
+
+
+## 배틀은 맵 위에 덮어서 띄우고, 끝나면 지워져요
+func _start_battle(b: Dictionary) -> void:
+	Game.busy = true
+	var layer := CanvasLayer.new()
+	layer.layer = 30
+	add_child(layer)
+	var battle = preload("res://scripts/battle/battle.gd").new()
+	layer.add_child(battle)
+	battle.start(b.me, b.foe, b.get("opt", {}))
+	var won: bool = await battle.finished
+	layer.queue_free()
+	await get_tree().process_frame
+	Game.busy = false
+	dialog.say("", Data.lines("battle_win" if won else "battle_lose"))

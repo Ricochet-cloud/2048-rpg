@@ -43,7 +43,7 @@
 	"npcs": [
 		{"id": "mom", "name": "엄마", "pos": [6, 24], "face": "left", "color": "#e58fa8", "talk": "mom"},
 		{"id": "moa", "name": "모아 박사", "pos": [5, 16], "face": "down", "color": "#f2f2f2", "talk": "moa"},
-		{"id": "daon", "name": "다온", "pos": [14, 19], "face": "left", "color": "#f6c344", "talk": "daon"},
+		{"id": "daon", "name": "다온", "pos": [14, 19], "face": "left", "color": "#f6c344", "talk": "daon", "battle": {"me": {"id": "slime64", "stage": 2}, "foe": {"id": "mushroom", "stage": 1}, "opt": {"time": 60, "foe_iv": 4.0, "targets": [8, 16]}}},
 		{"id": "bomi", "name": "보미", "pos": [20, 16], "face": "down", "color": "#7fc97f", "talk": "bomi"},
 		{"id": "yeoul", "name": "여울", "pos": [13, 8], "face": "down", "color": "#4aa3df", "talk": "yeoul"}
 	],

@@ -57,6 +57,17 @@ func _initialize() -> void:
 	for t in map.things:
 		check(data.dialogue.has(t.talk), "대사 있음: %s" % t.talk)
 
+	# 2048 판 규칙
+	var B = load("res://scripts/battle/board_2048.gd")
+	var r: Dictionary = B.slide([2, 2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "left")
+	check(r.cells.slice(0, 4) == [4, 4, 0, 0] and r.merges == 1, "왼쪽 밀기 2+2")
+	check(B.min_moves([8, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 16) == 1, "최소 수 1")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for t in [8, 16, 32]:
+		var p: Dictionary = B.make_puzzle(t, rng)
+		check(B.min_moves(p.cells, t) == p.min, "퍼즐 최소 수 맞음 %d" % t)
+
 	data.free()
 	print("시험 끝: 실패 %d" % fails)
 	quit(1 if fails > 0 else 0)
