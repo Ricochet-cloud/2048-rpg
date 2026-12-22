@@ -205,13 +205,13 @@ func _draw() -> void:
 	draw_string(font, Vector2(w / 2 - 20, 24), "%d초" % ceili(maxf(time_left, 0.0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, tcol)
 	# 몬스터
 	var sh := Vector2(rng.randf_range(-3, 3), 0) if shake > 0.0 else Vector2.ZERO
-	_draw_mon(foe, Vector2(260, 140), true)
-	_draw_mon(me, Vector2(90, 220) + sh, false)
+	_draw_mon(foe, Vector2(262, 165), true)
+	_draw_mon(me, Vector2(98, 262) + sh, false)
 	_draw_bar(foe, Vector2(16, 44))
-	_draw_bar(me, Vector2(w - 176, 170))
+	_draw_bar(me, Vector2(w - 176, 196))
 	# 상대 공격 예고
 	if not over and foe_t < 1.0:
-		draw_string(font, Vector2(300, 80), "❗", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("#c0392b"))
+		draw_string(font, Vector2(300, 60), "❗", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("#c0392b"))
 	# 퍼즐 정보
 	draw_string(font, Vector2(20, BOARD_Y - 12), "목표 %d   남은 수 %d   콤보 %d" % [target, moves_left, combo], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#2b2b2b"))
 	# 판
@@ -254,10 +254,11 @@ func _draw_mon(f: Dictionary, at: Vector2, flip: bool) -> void:
 	# 쓰러진 몬스터는 반투명하게
 	var col := Color(1, 1, 1, 0.35 if f.hp <= 0.0 else 1.0)
 	if tex:
-		var dst := Rect2(at.x - SHEET_CELL, at.y - SHEET_CELL * 2 + bob, SHEET_CELL * 2, SHEET_CELL * 2)
-		if flip:
-			dst = Rect2(dst.position + Vector2(dst.size.x, 0), Vector2(-dst.size.x, dst.size.y))
-		draw_texture_rect_region(tex, dst, Rect2(0, 0, SHEET_CELL, SHEET_CELL), col)
+		# 발밑(at) 기준으로 1.5배. 상대는 좌우를 뒤집어 나를 바라보게
+		var s := SHEET_CELL * 1.5
+		draw_set_transform(at + Vector2(0, bob), 0.0, Vector2(-1.0 if flip else 1.0, 1.0))
+		draw_texture_rect_region(tex, Rect2(-s / 2.0, -s, s, s), Rect2(0, 0, SHEET_CELL, SHEET_CELL), col)
+		draw_set_transform(Vector2.ZERO)
 	else:
 		var tc := Color(Data.types.get("types", {}).get(f.type, {}).get("c", "#999999"))
 		tc.a = col.a
