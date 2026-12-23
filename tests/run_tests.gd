@@ -44,6 +44,8 @@ func _initialize() -> void:
 		var t: Texture2D = load("res://assets/art/chars/%s.png" % g)
 		check(t != null and t.get_width() == 120 and t.get_height() == 192, "주인공 그림 " + g)
 	check(ResourceLoader.exists("res://assets/art/tiles/town.png"), "마을 타일 그림")
+	for n in ["bgm_town", "bgm_battle", "sfx_merge", "sfx_attack", "sfx_hit", "sfx_skill", "sfx_win", "sfx_lose"]:
+		check(ResourceLoader.exists("res://assets/sound/%s.%s" % [n, "ogg" if n.begins_with("bgm") else "wav"]), "소리 " + n)
 	for v in [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048]:
 		check(ResourceLoader.exists("res://assets/art/battle/tiles/%d.png" % v), "숫자 타일 %d" % v)
 
