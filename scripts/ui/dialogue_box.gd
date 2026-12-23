@@ -93,6 +93,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var tap := st != null and st.pressed and st.position.y > 320.0 and st.position.y < 450.0
 	if event.is_action_pressed("accept") or tap:
 		get_viewport().set_input_as_handled()
+		Sound.sfx("sfx_talk", -4.0)
 		if _shown < text_label.get_total_character_count():
 			_shown = 9999.0
 			text_label.visible_characters = -1

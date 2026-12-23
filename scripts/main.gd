@@ -76,6 +76,7 @@ func _ready() -> void:
 	world.dialog = dialog
 	world.host = self
 	sub.add_child(world)
+	Sound.play_bgm("bgm_town")
 
 
 func _build_party(vs: Vector2) -> void:
@@ -146,6 +147,7 @@ func _art(p: String) -> Texture2D:
 func _on_menu(what: String) -> void:
 	if Game.busy:
 		return
+	Sound.sfx("sfx_button")
 	if what == "save":
 		Game.save_game()
 		dialog.say("", ["저장했어요."])
@@ -159,11 +161,13 @@ func start_battle(b: Dictionary) -> bool:
 	var layer := CanvasLayer.new()
 	layer.layer = 30
 	add_child(layer)
+	Sound.play_bgm("bgm_battle")
 	var battle = preload("res://scripts/battle/battle.gd").new()
 	layer.add_child(battle)
 	battle.start(b.me, b.foe, b.get("opt", {}))
 	var won: bool = await battle.finished
 	layer.queue_free()
+	Sound.play_bgm("bgm_town")
 	await get_tree().process_frame
 	Game.busy = false
 	return won

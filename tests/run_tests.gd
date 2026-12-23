@@ -20,6 +20,25 @@ func _initialize() -> void:
 	check(data.type_mult("cosmic", "dark") == 1.0, "코스믹 1배")
 	check(data.mon_name("droplet", 2) == "물장구 개구리", "2단 이름")
 
+	var B = load("res://scripts/battle/board_2048.gd")
+	# 타일 미끄러짐 그림 자료가 실제 밀기 결과와 같아야 해요
+	var trng := RandomNumberGenerator.new()
+	trng.seed = 7
+	var bad := 0
+	for n in 300:
+		var c: Array = []
+		for k in 16:
+			c.append([0, 0, 2, 4, 8][trng.randi_range(0, 4)])
+		for d in B.DIRS:
+			var out: Array = []
+			out.resize(16)
+			out.fill(0)
+			for mv in B.slide_moves(c, d).moves:
+				out[mv[1]] += mv[2]
+			if out != B.slide(c, d).cells:
+				bad += 1
+	check(bad == 0, "미끄러짐 그림 = 밀기 결과 (틀림 %d)" % bad)
+
 	# 그림: 주인공 두 명 걷기 그림(3칸 x 4줄, 한 칸 40x48)과 타일판
 	for g in ["boy", "girl"]:
 		var t: Texture2D = load("res://assets/art/chars/%s.png" % g)
@@ -66,7 +85,6 @@ func _initialize() -> void:
 		check(data.dialogue.has(t.talk), "대사 있음: %s" % t.talk)
 
 	# 2048 판 규칙
-	var B = load("res://scripts/battle/board_2048.gd")
 	var r: Dictionary = B.slide([2, 2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "left")
 	check(r.cells.slice(0, 4) == [4, 4, 0, 0] and r.merges == 1, "왼쪽 밀기 2+2")
 	check(B.min_moves([8, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 16) == 1, "최소 수 1")

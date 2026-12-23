@@ -107,3 +107,34 @@ static func make_puzzle(target: int, rng: RandomNumberGenerator, min_m := 2, max
 	easy[0] = target / 2
 	easy[3] = target / 2
 	return {"cells": easy, "min": 1}
+
+
+## 그림용: 밀 때 타일이 어디서 어디로 가는지. [[from, to, 값], ...] 와 합쳐진 칸 목록
+static func slide_moves(cells: Array, dir: String) -> Dictionary:
+	var moves: Array = []
+	var merged_at: Array = []
+	for line in N:
+		var idx: Array = []
+		for k in N:
+			match dir:
+				"left": idx.append(line * N + k)
+				"right": idx.append(line * N + (N - 1 - k))
+				"up": idx.append(k * N + line)
+				"down": idx.append((N - 1 - k) * N + line)
+		var dest := 0
+		var last_v := 0
+		var last_open := false   # 바로 앞 칸이 아직 합칠 수 있는지
+		for k in N:
+			var v: int = cells[idx[k]]
+			if v == 0:
+				continue
+			if last_open and v == last_v:
+				moves.append([idx[k], idx[dest - 1], v])
+				merged_at.append(idx[dest - 1])
+				last_open = false
+			else:
+				moves.append([idx[k], idx[dest], v])
+				last_v = v
+				last_open = true
+				dest += 1
+	return {"moves": moves, "merged": merged_at}

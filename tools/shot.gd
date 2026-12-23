@@ -22,7 +22,7 @@ func _initialize() -> void:
 		quit()
 		return
 	var world = main.world
-	if mode == "battle":
+	if mode.begins_with("battle"):
 		var daon: Dictionary = {}
 		for n in world.map.npcs:
 			if n.id == "daon":
@@ -33,6 +33,17 @@ func _initialize() -> void:
 		for d in ["left", "up", "right", "down"]:
 			b._move(d)
 		await _frames(30)
+		if mode == "battle_hit":
+			b.me.gauge = 100.0
+			b._hit(b.me, b.foe, 1.0, "빠르게! ", false)
+			await _frames(9)
+		elif mode == "battle_skill":
+			b.me.gauge = 100.0
+			b._use_skill()
+			await _frames(40)
+		elif mode == "battle_win":
+			b._hit(b.me, b.foe, 99.0, "", true)
+			await _frames(110)
 	if mode == "talk":
 		main.dialog.say("다온", ["들길에서 몬스터가 내 도토리 바구니를 가져갔어…"])
 		await _frames(90)

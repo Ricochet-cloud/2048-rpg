@@ -25,5 +25,6 @@ func _process(delta: float) -> void:
 		var to := front()
 		if world.can_walk(to) and not (turned and Input.is_action_just_pressed("move_" + dir)):
 			await step_to(to)
+			Sound.sfx("sfx_step", -10.0)
 			stepped.emit(grid)
 
