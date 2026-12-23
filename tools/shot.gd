@@ -2,14 +2,25 @@ extends SceneTree
 ## 미리보기 그림 찍기 (개발용). 실행:
 ##   godot --path . --script res://tools/shot.gd -- town out.png
 ##   godot --path . --script res://tools/shot.gd -- battle out.png
+##   godot --path . --script res://tools/shot.gd -- town out.png girl   (choose = 주인공 고르기 화면)
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	var mode: String = args[0] if args.size() > 0 else "town"
 	var out: String = args[1] if args.size() > 1 else "shot.png"
+	var game = root.get_node("Game")
+	game.gender = "" if mode == "choose" else (args[2] if args.size() > 2 else "boy")
+	if args.size() > 3:   # 4번째 = 서 있을 칸 "x,y"
+		var xy: PackedStringArray = args[3].split(",")
+		game.pos = Vector2i(int(xy[0]), int(xy[1]))
 	var main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	await _frames(20)
+	if mode == "choose":
+		root.get_texture().get_image().save_png(out)
+		print("찍음: ", out)
+		quit()
+		return
 	var world = main.world
 	if mode == "battle":
 		var daon: Dictionary = {}

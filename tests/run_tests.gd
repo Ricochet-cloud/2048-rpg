@@ -20,6 +20,14 @@ func _initialize() -> void:
 	check(data.type_mult("cosmic", "dark") == 1.0, "코스믹 1배")
 	check(data.mon_name("droplet", 2) == "물장구 개구리", "2단 이름")
 
+	# 그림: 주인공 두 명 걷기 그림(3칸 x 4줄, 한 칸 40x48)과 타일판
+	for g in ["boy", "girl"]:
+		var t: Texture2D = load("res://assets/art/chars/%s.png" % g)
+		check(t != null and t.get_width() == 120 and t.get_height() == 192, "주인공 그림 " + g)
+	check(ResourceLoader.exists("res://assets/art/tiles/town.png"), "마을 타일 그림")
+	for v in [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048]:
+		check(ResourceLoader.exists("res://assets/art/battle/tiles/%d.png" % v), "숫자 타일 %d" % v)
+
 	# 맵: 줄 길이가 같고, 시작 자리에서 모든 주민·물건 옆 칸까지 걸어갈 수 있어야 해요
 	var map: Dictionary = data.load_json("res://data/maps/dumul_town.json")
 	var rows: Array = map.rows

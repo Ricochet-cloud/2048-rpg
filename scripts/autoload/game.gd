@@ -6,6 +6,7 @@ const SAVE_PATH := "user://save.json"
 var flags: Dictionary = {}      # 이야기 진행 표시
 var place: String = "dumul_town"
 var pos: Vector2i = Vector2i(-1, -1)   # -1 이면 맵의 시작 자리
+var gender: String = ""        # "boy" / "girl" (처음 시작할 때 골라요)
 var busy := false               # 대화 중에는 못 움직여요
 var party: Array = [{"id": "slime64", "stage": 2}]   # 임시 파티 (첫 알을 받으면 바뀌어요)
 
@@ -40,7 +41,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func save_game() -> void:
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"v": 1, "flags": flags, "party": party, "place": place, "pos": [pos.x, pos.y]}))
+		f.store_string(JSON.stringify({"v": 1, "gender": gender, "flags": flags, "party": party, "place": place, "pos": [pos.x, pos.y]}))
 
 
 func load_game() -> void:
@@ -49,6 +50,7 @@ func load_game() -> void:
 	var v = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
 	if v is Dictionary:
 		flags = v.get("flags", {})
+		gender = v.get("gender", "")
 		place = v.get("place", place)
 		party = v.get("party", party)
 		var p: Array = v.get("pos", [-1, -1])

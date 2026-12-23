@@ -199,11 +199,16 @@ func _draw() -> void:
 	var font := get_theme_default_font()
 	var w := size.x
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#f4ead5"))
-	draw_rect(Rect2(0, 0, w, TOP_H), Color("#a6d8f0"))
-	draw_rect(Rect2(0, 190, w, TOP_H - 190), Color("#8fc46a"))
+	var bg := _art("battle/bg.png")
+	if bg:
+		draw_texture_rect(bg, Rect2(0, 0, w, TOP_H), false)
+	else:
+		draw_rect(Rect2(0, 0, w, TOP_H), Color("#a6d8f0"))
+		draw_rect(Rect2(0, 190, w, TOP_H - 190), Color("#8fc46a"))
 	draw_rect(Rect2(0, TOP_H, w, 6), Color("#2b2233"))
 	# 남은 시간
 	var tcol := Color("#c0392b") if time_left < 10.0 else Color("#2b2b2b")
+	draw_rect(Rect2(w / 2 - 30, 6, 60, 24), Color(1, 1, 1, 0.75))
 	draw_string(font, Vector2(w / 2 - 20, 24), "%d초" % ceili(maxf(time_left, 0.0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, tcol)
 	# 몬스터
 	var sh := Vector2(rng.randf_range(-3, 3), 0) if shake > 0.0 else Vector2.ZERO
@@ -213,7 +218,11 @@ func _draw() -> void:
 	_draw_bar(me, Vector2(w - 176, 196))
 	# 상대 공격 예고
 	if not over and foe_t < 1.0:
-		draw_string(font, Vector2(300, 60), "❗", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("#c0392b"))
+		var al := _art("battle/alert.png")
+		if al:
+			draw_texture(al, Vector2(296, 44 - (int(foe_t * 8.0) % 2) * 2))
+		else:
+			draw_string(font, Vector2(300, 60), "❗", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("#c0392b"))
 	# 퍼즐 정보
 	draw_string(font, Vector2(20, BOARD_Y - 12), "목표 %d   남은 수 %d   콤보 %d" % [target, moves_left, combo], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#2b2b2b"))
 	# 판
@@ -224,6 +233,12 @@ func _draw() -> void:
 	for i in 16:
 		var r := Rect2(bx + gap + (i % 4) * (ts + gap), BOARD_Y + gap + (i / 4) * (ts + gap), ts, ts)
 		var v: int = cells[i]
+		var tt := _art("battle/tiles/%d.png" % v) if v > 0 else null
+		if tt:
+			draw_texture_rect(tt, r, false)
+			if v >= target:
+				draw_rect(r.grow(1), Color("#ffd700"), false, 3.0)
+			continue
 		draw_rect(r, Color(TILE_COLORS.get(v, "#3c3a32")) if v > 0 else Color("#cdc1b4"))
 		if v > 0:
 			var fs := 22 if v < 100 else 18
@@ -234,9 +249,16 @@ func _draw() -> void:
 				draw_rect(r, Color("#ffd700"), false, 3.0)
 	# 기술 게이지
 	var gy := BOARD_Y + BOARD_SIZE + 10
-	draw_rect(Rect2(16, gy, 190, 14), Color("#555555"))
-	draw_rect(Rect2(16, gy, 190 * me.gauge / 100.0, 14), Color("#f1c40f"))
-	draw_string(font, Vector2(16, gy + 26), "숫자를 합칠 때마다 게이지 +10", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#555555"))
+	var ge := _art("battle/gauge_empty.png")
+	var gf := _art("battle/gauge_full.png")
+	if ge and gf:
+		draw_texture(ge, Vector2(12, gy - 6))
+		# 왼쪽 별 장식(약 16%)은 늘 보이고, 나머지가 게이지만큼 차요
+		var fw: float = gf.get_width() * (0.16 + 0.84 * me.gauge / 100.0)
+		draw_texture_rect_region(gf, Rect2(12, gy - 6, fw, gf.get_height()), Rect2(0, 0, fw, gf.get_height()))
+	else:
+		draw_rect(Rect2(16, gy, 190, 14), Color("#555555"))
+		draw_rect(Rect2(16, gy, 190 * me.gauge / 100.0, 14), Color("#f1c40f"))
 	# 알림 글자
 	if msg != "" and (msg_t > 0.0 or over):
 		var fs2 := 24 if over else 14
@@ -245,6 +267,13 @@ func _draw() -> void:
 		draw_string(font, Vector2((w - mw) / 2, 254 + fs2), msg, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, Color.WHITE)
 	if over and msg_t <= 0.0:
 		draw_string(font, Vector2(w / 2 - 50, 296), "눌러서 돌아가기", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#2b2b2b"))
+
+
+func _art(p: String) -> Texture2D:
+	var full := "res://assets/art/" + p
+	if not _tex.has(full):
+		_tex[full] = load(full) if ResourceLoader.exists(full) else null
+	return _tex[full]
 
 
 func _draw_mon(f: Dictionary, at: Vector2, flip: bool) -> void:

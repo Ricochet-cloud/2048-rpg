@@ -17,14 +17,22 @@ var arrow: Label
 func _ready() -> void:
 	layer = 10
 	panel = PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color("#fffaf0")
-	sb.border_color = Color("#3b2a1a")
-	sb.set_border_width_all(3)
-	sb.set_corner_radius_all(6)
-	sb.content_margin_left = 12
-	sb.content_margin_right = 12
-	sb.content_margin_top = 8
+	var sb: StyleBox
+	if ResourceLoader.exists("res://assets/art/ui/dialog.png"):
+		var st := StyleBoxTexture.new()
+		st.texture = load("res://assets/art/ui/dialog.png")
+		st.set_texture_margin_all(16)
+		sb = st
+	else:
+		var sf := StyleBoxFlat.new()
+		sf.bg_color = Color("#fffaf0")
+		sf.border_color = Color("#3b2a1a")
+		sf.set_border_width_all(3)
+		sf.set_corner_radius_all(6)
+		sb = sf
+	sb.content_margin_left = 20
+	sb.content_margin_right = 20
+	sb.content_margin_top = 16
 	sb.content_margin_bottom = 10
 	panel.add_theme_stylebox_override("panel", sb)
 	# 두 칸 화면: 아래 화면 맨 위 (위 화면 320 + 경첩 6)

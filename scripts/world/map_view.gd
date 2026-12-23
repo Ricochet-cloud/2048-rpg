@@ -1,11 +1,16 @@
 extends Node2D
-## 맵 글자 칸을 임시 그림(색 네모)으로 그려요. 진짜 타일 그림이 오면 TileMapLayer 로 바꿀 자리예요.
+## 맵 글자 칸을 타일 그림(assets/art/tiles/town.png, 32px 8x7)으로 그려요.
+## 건물·샘·표지판·북문은 칸 위에 큰 그림을 한 장씩 얹어요. 그림이 없으면 색 네모로 그려요.
 
 const WALK := ".,:="   # 걸을 수 있는 칸
 
 var rows: PackedStringArray = []
 var tile := 32
 var _t := 0.0
+var atlas: Texture2D
+var big: Dictionary = {}   # 건물 등 큰 그림
+const ART := "res://assets/art/"
+const BUILDING := {"H": "house", "L": "lab", "S": "shop", "G": "shrine"}
 
 var C := {
 	"grass": Color("#7ec850"), "grass2": Color("#6fb944"), "path": Color("#d9b77a"), "path2": Color("#c9a467"),
@@ -20,6 +25,9 @@ var C := {
 func setup(map_rows: PackedStringArray, tile_size: int) -> void:
 	rows = map_rows
 	tile = tile_size
+	atlas = _tex("tiles/town.png")
+	for k in ["house", "lab", "shop", "shrine", "well", "sign", "gate"]:
+		big[k] = _tex("town/%s.png" % k)
 	queue_redraw()
 
 
@@ -43,10 +51,117 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
+func _tex(p: String) -> Texture2D:
+	return load(ART + p) if ResourceLoader.exists(ART + p) else null
+
+
 func _draw() -> void:
 	for y in rows.size():
 		for x in rows[y].length():
-			_draw_cell(x, y, rows[y][x])
+			if atlas:
+				_draw_tile(x, y, rows[y][x])
+			else:
+				_draw_cell(x, y, rows[y][x])
+	if atlas:
+		for y in rows.size():
+			for x in rows[y].length():
+				_draw_big(x, y, rows[y][x])
+
+
+## 타일 그림 한 칸 (tx, ty = 그림판의 칸 자리)
+func _put(x: int, y: int, tx: int, ty: int, rot := 0.0) -> void:
+	var src := Rect2(tx * 32, ty * 32, 32, 32)
+	if rot == 0.0:
+		draw_texture_rect_region(atlas, Rect2(x * tile, y * tile, tile, tile), src)
+	else:
+		var c := Vector2(x * tile + tile / 2.0, y * tile + tile / 2.0)
+		draw_set_transform(c, rot)
+		draw_texture_rect_region(atlas, Rect2(-tile / 2.0, -tile / 2.0, tile, tile), src)
+		draw_set_transform(Vector2.ZERO)
+
+
+func _is_path(p: Vector2i) -> bool:
+	return ":N=D".contains(cell(p))
+
+
+func _is_water(p: Vector2i) -> bool:
+	return "~=".contains(cell(p))
+
+
+func _draw_tile(x: int, y: int, ch: String) -> void:
+	var h := (x * 7 + y * 13) % 4   # 같은 풀도 칸마다 조금씩 다르게
+	var p := Vector2i(x, y)
+	var frame := int(_t * 2.0) % 2
+	match ch:
+		":", "N":
+			var up := not _is_path(p + Vector2i.UP)
+			var down := not _is_path(p + Vector2i.DOWN)
+			var left := not _is_path(p + Vector2i.LEFT)
+			var right := not _is_path(p + Vector2i.RIGHT)
+			if up and left:
+				_put(x, y, 6, 1)
+			elif up and right:
+				_put(x, y, 7, 1)
+			elif up:
+				_put(x, y, 2, 1)
+			elif down:
+				_put(x, y, 3, 1)
+			elif left:
+				_put(x, y, 4, 1)
+			elif right:
+				_put(x, y, 5, 1)
+			else:
+				_put(x, y, h % 2, 1)
+		"~":
+			if not _is_water(p + Vector2i.UP) and y > 0:
+				_put(x, y, 2 + (frame + x) % 2, 3)
+			else:
+				_put(x, y, (frame + x) % 2, 3)
+		"=":
+			_put(x, y, (frame + x) % 2, 3)
+			_put(x, y, 0, 4, PI / 2.0)
+		"T":
+			_put(x, y, h % 2, 5)
+		",":
+			_put(x, y, 4 + h, 0)
+		_:
+			_put(x, y, h, 0)
+
+
+## 큰 그림: 건물은 지붕(R) 왼쪽 위 칸에서 한 번만 그려요
+func _draw_big(x: int, y: int, ch: String) -> void:
+	var r := Rect2(x * tile, y * tile, tile, tile)
+	match ch:
+		"R":
+			if cell(Vector2i(x - 1, y)) == "R" or cell(Vector2i(x, y - 1)) == "R":
+				return
+			var w := 0
+			while cell(Vector2i(x + w, y)) == "R":
+				w += 1
+			var hgt := 0
+			while "RHLSGD".contains(cell(Vector2i(x, y + hgt))):
+				hgt += 1
+			var kind: String = BUILDING.get(cell(Vector2i(x, y + 1)), "house")
+			var tex: Texture2D = big.get(kind)
+			if tex:
+				var bottom := (y + hgt) * tile + 6
+				var cx := (x + w / 2.0) * tile
+				draw_texture(tex, Vector2(cx - tex.get_width() / 2.0, bottom - tex.get_height()))
+		"W":
+			_draw_at_feet(big.get("well"), r)
+		"P":
+			_draw_at_feet(big.get("sign"), r)
+		"N":
+			if cell(Vector2i(x - 1, y)) != "N" and big.get("gate"):
+				var g: Texture2D = big.gate
+				var gw := 84.0
+				var gh := gw * g.get_height() / g.get_width()
+				draw_texture_rect(g, Rect2(x * tile + tile - gw / 2.0, tile + 10 - gh, gw, gh), false)
+
+
+func _draw_at_feet(tex: Texture2D, r: Rect2) -> void:
+	if tex:
+		draw_texture(tex, Vector2(r.position.x + (tile - tex.get_width()) / 2.0, r.end.y + 2 - tex.get_height()))
 
 
 func _draw_cell(x: int, y: int, ch: String) -> void:

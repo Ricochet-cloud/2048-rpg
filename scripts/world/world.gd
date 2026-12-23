@@ -30,6 +30,7 @@ func _ready() -> void:
 	for n in map.get("npcs", []):
 		var w = WalkerScript.new()
 		w.body_color = Color(n.get("color", "#888888"))
+		w.use_art(n.id)
 		w.place_at(Vector2i(n.pos[0], n.pos[1]), tile)
 		w.face(n.get("face", "down"))
 		actors.add_child(w)
@@ -40,6 +41,7 @@ func _ready() -> void:
 	player = PlayerScript.new()
 	player.world = self
 	player.body_color = Color("#e9573f")
+	player.use_art(Game.gender if Game.gender != "" else "boy")
 	var sp: Array = map.get("spawn", [1, 1, "down"])
 	var start := Game.pos if Game.place == map_id and Game.pos.x >= 0 else Vector2i(sp[0], sp[1])
 	player.place_at(start, tile)
